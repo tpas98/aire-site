@@ -33,6 +33,7 @@ payment on a buyer's behalf without it.
 ## Key pages
 
 - Ingredients and dosages: https://airepouches.com/ingredients
+- Caffeine-free pouches compared: https://airepouches.com/caffeine-free-pouches
 - Science and citations: https://airepouches.com/science
 - About: https://airepouches.com/about
 - FAQ: https://airepouches.com/faq

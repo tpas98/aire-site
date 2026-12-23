@@ -125,6 +125,11 @@ export default function FAQPage() {
           </section>
 
           <section>
+            <h2 className="font-serif text-[1.4rem] text-navy mb-3">How does Aire compare with other pouches?</h2>
+            <p>Our guide to <Link href="/caffeine-free-pouches" className="text-accent hover:underline">caffeine-free pouches, compared</Link> covers calm, focus, sleep, flavor-only, nicotine and energy pouches side by side.</p>
+          </section>
+
+          <section>
             <h2 className="font-serif text-[1.4rem] text-navy mb-3">Are there any side effects?</h2>
             <p>Aire is made with well-studied, naturally derived ingredients and is generally well-tolerated. Some people may experience mild gum sensitivity when first using oral pouches. If you have any medical conditions, are pregnant or nursing, or take prescription medication, we recommend consulting your healthcare provider before use.</p>
           </section>

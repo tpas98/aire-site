@@ -9,6 +9,7 @@ const CONTACT = 'mailto:hello@airepouches.com'
 const MENU_LINKS: [string, string][] = [
   ['Ingredients', '/ingredients'],
   ['Science', '/science'],
+  ['Compare Pouches', '/caffeine-free-pouches'],
   ['FAQ', '/faq'],
   ['About', '/about'],
   ['Contact', CONTACT],
@@ -84,7 +85,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
         <Image src="/images/logo.png" alt="Aire" width={120} height={40} className="h-7 w-auto transition-[filter] duration-300" style={clear ? { filter: 'brightness(0) invert(1)' } : { mixBlendMode: 'multiply' }} />
       </a>
       <ul className="hidden md:flex items-center gap-10 list-none">
-        {[['Why Aire', '/#why'], ['Ingredients', '/#ingredients'], ['FAQ', '/#faq']].map(([item, href]) => (
+        {[['Why Aire', '/#why'], ['Ingredients', '/#ingredients'], ['Compare', '/caffeine-free-pouches'], ['FAQ', '/#faq']].map(([item, href]) => (
           <li key={item}>
             <a href={href} className={`text-[0.78rem] font-medium tracking-[0.08em] uppercase transition-colors duration-200 ${clear ? 'text-white/85 hover:text-white' : 'text-navy-mid hover:text-accent'}`}>{item}</a>
           </li>

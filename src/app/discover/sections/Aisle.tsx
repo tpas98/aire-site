@@ -67,6 +67,12 @@ export default function Aisle() {
         </div>
 
         <p className="mt-8 text-xs leading-relaxed text-navy-mid">{aisle.footnote}</p>
+        <a
+          href="/caffeine-free-pouches"
+          className="mt-6 inline-flex min-h-[44px] items-center font-medium text-navy underline decoration-accent underline-offset-4 transition-colors duration-200 hover:text-accent"
+        >
+          See every kind of caffeine-free pouch compared
+        </a>
       </div>
     </section>
   )
