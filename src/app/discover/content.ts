@@ -66,7 +66,7 @@ export const aisleStory = {
       img: '/images/discover/other-energy.webp',
       label: 'Energy & focus pouches',
       title: 'Energy pouches wind you up.',
-      sub: '100\u2013200 mg of caffeine a pouch. Most focus pouches run on caffeine or a caffeine metabolite.',
+      sub: 'Many have 100\u2013200 mg of caffeine a pouch. Most focus pouches run on caffeine or a caffeine metabolite.',
       chip: 'Wired',
       short: 'Energy & focus',
       stat: { k: 'Caffeine', v: '100\u2013200 mg' },
@@ -117,7 +117,7 @@ export const spectrum = {
   title: 'Every other pouch moves you. Aire is built for the middle.',
   ends: { top: 'Wired', mid: 'Level', bottom: 'Out' },
   items: [
-    { name: 'Energy pouches', note: '100–200 mg caffeine', pos: 0.06 },
+    { name: 'Energy pouches', note: 'Many have 100–200 mg caffeine', pos: 0.06 },
     { name: 'Nicotine pouches', note: 'A nicotine buzz', pos: 0.19 },
     { name: 'Focus pouches', note: 'Caffeine or its metabolites', pos: 0.32 },
     { name: 'Sleep pouches', note: 'Melatonin, for bedtime', pos: 0.94 },
@@ -205,7 +205,7 @@ export const aisle = {
   cols: ['Nicotine', 'Energy', 'Focus', 'Aire'],
   rows: [
     { label: 'Nicotine', vals: ['Yes', 'No', 'No', 'No'] },
-    { label: 'Caffeine', vals: ['Rarely', '100–200 mg', 'Some', 'None'] },
+    { label: 'Caffeine', vals: ['Rarely', 'Many 100\u2060\u2013\u2060200\u00a0mg', 'Some', 'None'] },
     { label: 'Main active', vals: ['Nicotine', 'Caffeine', 'Stimulant blend', '4 calm actives'] },
     { label: 'Addiction warning', vals: ['Required', '–', '–', '–'] },
     { label: 'Built for', vals: ['A buzz', 'Energy', 'A lift', 'Calm focus†'] },
@@ -251,7 +251,7 @@ export const reviews = {
 
 export const faqs = [
   { q: 'Is Aire a nicotine pouch?', a: 'No. Aire comes in the pouch format you know, but it contains no nicotine and no tobacco. It’s a dietary supplement pouch made with L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.' },
-  { q: 'How is it different from energy or focus pouches?', a: 'Energy pouches are built on caffeine, often 100 to 200 mg a pouch. Many focus pouches use caffeine or a caffeine metabolite such as paraxanthine. Aire has no caffeine and no stimulants. It’s built for calm, clear focus rather than a lift.†' },
+  { q: 'How is it different from energy or focus pouches?', a: 'Energy pouches are built on caffeine, and many have 100 to 200 mg a pouch. Many focus pouches use caffeine or a caffeine metabolite such as paraxanthine. Aire has no caffeine and no stimulants. It’s built for calm, clear focus rather than a lift.†' },
   { q: 'Is Aire a nootropic?', a: 'Aire is a dietary supplement. Its ingredients are common in focus and stress-support formulas, but we don’t promise cognitive enhancement. We built it to help you feel calm and clear.†' },
   { q: 'Will it make me drowsy?', a: 'Aire is designed for calm focus, not sedation, and contains no melatonin. L-Theanine is known for supporting a relaxed but alert state.†' },
   { q: 'Can I use it if I also use nicotine pouches?', a: 'Aire contains no nicotine, so it adds none. Plenty of people keep a can around for the moments they’d like a pouch without nicotine. Aire is not a smoking-cessation or nicotine replacement product.' },

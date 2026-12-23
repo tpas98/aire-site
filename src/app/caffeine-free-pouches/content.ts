@@ -39,7 +39,7 @@ export const table = {
     { name: 'Sleep pouches', tone: '#5f74a6', active: 'Melatonin, sometimes with herbs', caffeine: 'None', nicotine: 'None', bestFor: 'Bedtime only' },
     { name: 'Flavor-only pouches', tone: '#84afb5', active: 'None. Just flavor', caffeine: 'None', nicotine: 'None', bestFor: 'Something minty to have in' },
     { name: 'Nicotine pouches', tone: '#8794a6', active: 'Nicotine', caffeine: 'Rarely any', nicotine: 'Yes', bestFor: 'Adults who already use nicotine' },
-    { name: 'Energy pouches', tone: '#e8907e', active: 'Caffeine', caffeine: 'About 25 to 200 mg', nicotine: 'None', bestFor: 'Energy. Not caffeine-free' },
+    { name: 'Energy pouches', tone: '#e8907e', active: 'Caffeine', caffeine: 'Many have 100 to 200 mg', nicotine: 'None', bestFor: 'Energy. Not caffeine-free' },
   ] as Row[],
   footnote:
     'Typical products in each category, from product labels and listings checked in December 2026. Individual products vary, so read the label on the one you’re buying.',
@@ -89,7 +89,7 @@ export const aire = {
 
 export const faqs: { q: string; a: string; src?: number }[] = [
   { q: 'Are there pouches with no nicotine and no caffeine?', a: 'Yes. Calm, sleep and flavor-only pouches usually have neither. Aire is a calm pouch with no nicotine and no caffeine, made with L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.' },
-  { q: 'How much caffeine is in an energy pouch?', a: 'Most have somewhere between about 25 and 200 mg each, depending on the product. The FDA cites 400 mg a day as an amount not generally associated with negative effects for most adults, so two of the strongest pouches can get you there.', src: 3 },
+  { q: 'How much caffeine is in an energy pouch?', a: 'Many have 100 to 200 mg each, and some have less. The FDA cites 400 mg a day as an amount not generally associated with negative effects for most adults, so two of the strongest pouches can get you there.', src: 3 },
   { q: 'Is paraxanthine the same as caffeine?', a: 'No, but they’re closely related. Your body turns most of the caffeine you take in into paraxanthine, and studies describe similar wake-promoting effects. A pouch made with it can be labeled caffeine-free and still be stimulating.' },
   { q: 'Can I use a caffeine-free pouch at night?', a: 'It depends on what’s in it. Nicotine and paraxanthine are both stimulants, so a caffeine-free label alone doesn’t tell you. Aire has neither, and it has no melatonin, so it isn’t a sleep aid either.' },
   { q: 'What do caffeine-free pouches feel like?', a: 'That depends on the active. With Aire, expect a light mint tingle and no buzz. It’s made to support a calm, clear headspace.†' },
