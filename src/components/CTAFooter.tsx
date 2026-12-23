@@ -19,6 +19,7 @@ const footerLinks = (buyUrl: string) => ({
     { label: 'Home', href: '/' },
     { label: 'Shop Aire', href: buyUrl },
     { label: 'The Science', href: '/science' },
+    { label: 'Caffeine-Free Pouch Guide', href: '/caffeine-free-pouches' },
     { label: 'About Us', href: '/about' },
   ],
   Support: [

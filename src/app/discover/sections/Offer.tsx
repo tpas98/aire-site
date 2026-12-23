@@ -3,10 +3,11 @@
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import Dag from './Dag'
-import { offer, DISCLAIMER, sources } from '../content'
+import { offer, DISCLAIMER, sources as homeSources } from '../content'
 import { useBuyUrl, useSaleActive } from '@/lib/useSale'
 
-export default function Offer() {
+/** `sources` defaults to the homepage list; other pages pass their own. */
+export default function Offer({ sources = homeSources }: { sources?: typeof homeSources } = {}) {
   const buyUrl = useBuyUrl()
   const sale = useSaleActive()
   const reduce = useReducedMotion()
