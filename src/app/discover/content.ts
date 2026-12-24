@@ -54,61 +54,40 @@ export const spinLines = [
 ] as const
 
 /**
- * The pouch-aisle story: each kind of pouch takes the stage with an unbranded
- * can (AI-generated, no marks), then Aire arrives. `pos` places it on the
- * Wired (0) to Out (1) gauge.
+ * The pouch-aisle story: the other three kinds of pouch as unbranded, tilted
+ * cans (AI-generated, no marks), then Aire, level. `img` is the phone crop of
+ * three-tilted-cans.webp, which desktop shows whole.
  */
 export const aisleStory = {
-  eyebrow: 'The pouch aisle',
+  title: 'Most pouches tip you one way.',
   steps: [
     {
       key: 'energy',
       img: '/images/discover/other-energy.webp',
-      label: 'Energy & focus pouches',
       title: 'Energy pouches wind you up.',
-      sub: 'Many have 100\u2013200 mg of caffeine a pouch. Most focus pouches run on caffeine or a caffeine metabolite.',
-      chip: 'Wired',
-      short: 'Energy & focus',
-      stat: { k: 'Caffeine', v: '100\u2013200 mg' },
-      tone: 'warm',
-      pos: 0.1,
+      sub: 'Many have 100\u2013200\u00a0mg of caffeine a pouch.',
     },
     {
       key: 'nicotine',
       img: '/images/discover/other-nicotine.webp',
-      label: 'Nicotine pouches',
       title: 'Nicotine pouches wear off fast.',
       sub: 'About two hours, so the next one comes sooner.',
-      chip: 'Up, then down',
-      short: 'Nicotine',
-      stat: { k: 'Wears off in', v: '\u2248 2 hrs' },
-      tone: 'grey',
-      pos: 0.24,
     },
     {
       key: 'sleep',
       img: '/images/discover/other-sleep.webp',
-      label: 'Sleep pouches',
       title: 'Sleep pouches knock you out.',
-      sub: 'Melatonin. Great at 11 p.m. Not at 2 p.m.',
-      chip: 'Out',
-      short: 'Sleep',
-      stat: { k: 'Runs on', v: 'Melatonin' },
-      tone: 'deep',
-      pos: 0.9,
+      sub: 'Melatonin. Great at 11\u00a0p.m. Not at 2\u00a0p.m.',
     },
   ],
   aire: {
-    img: '/images/discover/can-34-900.webp',
-    label: 'Aire Calm Mint',
-    short: 'Aire',
-    stat: { k: 'Stimulants', v: '0 mg' },
-    title: 'Aire levels you out.',
+    img: '/images/discover/can-34-1600.webp',
+    imgSmall: '/images/discover/can-34-900.webp',
+    /** The section sets the dagger itself, sized for a headline. */
+    title: 'Aire is built to level you out.',
     sub: 'No nicotine. No caffeine. No stimulants. Four ingredients for calm, clear focus.\u2020',
-    chip: 'Level',
     cta: 'Try Aire',
   },
-  gauge: { left: 'Wired', mid: 'Level', right: 'Out' },
 }
 
 /** The aisle mapped on one axis, wired to out. `pos` is 0 (wired) to 1 (out). */
@@ -173,16 +152,39 @@ export const caseForCalm = {
       subEnd: 'Per pouch. Every pouch.',
     },
   ],
-  chart: {
-    title: 'A day of pouches',
-    caption: 'Illustration of the pattern, not clinical data.',
-    lines: [
-      { key: 'nic', label: 'Nicotine: up, down, again' },
-      { key: 'caf', label: 'Caffeine: spike, then the slide' },
-      { key: 'aire', label: 'Aire: built to keep you level†' },
-    ],
-    hours: ['8a', '11a', '2p', '5p', '8p'],
-  },
+}
+
+/** One day, three lines on the same scale. `notes` sit on the line at that hour. */
+/** `clear`: hour whose height the note sits at, when its own would cross the line. */
+type DayNote = { hour: number; text: string; below?: boolean; end?: boolean; clear?: number }
+type DayLine = { key: 'nic' | 'caf' | 'aire'; name: string; body: string; notes: DayNote[] }
+export const dayOfPouches: { title: string; caption: string; lines: DayLine[]; hours: { at: number; label: string }[] } = {
+  title: 'A day of pouches',
+  caption: 'Illustration of the pattern, not clinical data.',
+  lines: [
+    {
+      key: 'nic',
+      name: 'Nicotine',
+      body: 'Up, down, then the next pouch.',
+      notes: [8, 10, 12, 14, 16, 18].map((h, i) => ({ hour: h + 0.42, text: String(i + 1) })),
+    },
+    {
+      key: 'caf',
+      name: 'Caffeine',
+      body: 'A spike, then the slide.',
+      notes: [
+        { hour: 13, text: 'The 1 p.m. slide', below: true },
+        { hour: 19.7, text: 'Still in you at 8 p.m.', end: true, clear: 16 },
+      ],
+    },
+    { key: 'aire', name: 'Aire', body: 'Built to keep you level.\u2020', notes: [] },
+  ],
+  hours: [
+    { at: 8, label: '8 a.m.' },
+    { at: 11, label: '11 a.m.' },
+    { at: 14, label: '2 p.m.' },
+    { at: 17, label: '5 p.m.' },
+  ],
 }
 
 export const inside = {

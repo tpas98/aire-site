@@ -13,6 +13,7 @@ import { faqs, hero } from './discover/content'
 import Hero from './discover/sections/Hero'
 import PouchAisle from './discover/sections/PouchAisle'
 import CaseForCalm from './discover/sections/CaseForCalm'
+import DayOfPouches from './discover/sections/DayOfPouches'
 import Inside from './discover/sections/Inside'
 import ProductFilm from './discover/sections/ProductFilm'
 import Aisle from './discover/sections/Aisle'
@@ -127,6 +128,7 @@ export default function Home() {
         <Hero />
         <PouchAisle />
         <CaseForCalm />
+        <DayOfPouches />
         <Inside />
         <ProductFilm />
         <Aisle />
