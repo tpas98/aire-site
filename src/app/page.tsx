@@ -54,7 +54,6 @@ const productSchema = {
     '@type': 'Offer',
     price: '45.99',
     priceCurrency: 'USD',
-    priceValidUntil: '2027-08-19',
     availability: 'https://schema.org/InStock',
     url: 'https://shop.airepouches.com/products/aire',
     shippingDetails: {
