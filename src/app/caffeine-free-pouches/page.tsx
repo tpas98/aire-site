@@ -140,7 +140,7 @@ export default function CaffeineFreePouchesPage() {
                           r.aire ? `border-white/15 ${i === cells.length - 1 ? 'md:rounded-r-2xl' : ''}` : 'border-navy/10 md:border-b'
                         }`}
                       >
-                        <span aria-hidden="true" className={`text-[0.8rem] md:hidden ${r.aire ? 'text-white/70' : 'text-muted'}`}>{table.cols[c]}</span>
+                        <span aria-hidden="true" className={`text-[0.8rem] md:hidden ${r.aire ? 'text-white/70' : 'text-navy-mid'}`}>{table.cols[c]}</span>
                         <span><Dag>{r[c]}</Dag></span>
                       </td>
                     ))}

@@ -34,7 +34,7 @@ export default function Aisle() {
               return (
                 <div key={c} className={`px-1 text-center ${isAire ? 'text-white' : 'text-navy'}`}>
                   <div className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] md:text-xs md:tracking-[0.18em]">{c}</div>
-                  <div className={`text-[0.58rem] uppercase tracking-[0.1em] ${isAire ? 'text-sky-deep' : 'text-muted'}`}>
+                  <div className={`text-[0.58rem] uppercase tracking-[0.1em] ${isAire ? 'text-sky-deep' : 'text-navy-mid'}`}>
                     {isAire ? '\u00a0' : 'pouches'}
                   </div>
                 </div>

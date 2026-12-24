@@ -7,7 +7,7 @@ Aire (airepouches.com) is a breath wellness oral pouch brand. The product is a d
 **Owner:** Thomas Pasyanos (Aire)
 
 ## Tech Stack
-- **Framework:** Next.js 14.2.5 (App Router) with TypeScript
+- **Framework:** Next.js 16 (App Router), React 19 with TypeScript
 - **Styling:** Tailwind CSS 3.4
 - **3D Rendering:** Three.js 0.183.2 (WebGL spinning can animations)
 - **Animation:** Framer Motion 11.3

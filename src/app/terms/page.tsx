@@ -12,7 +12,7 @@ export default function TermsOfService() {
     <div className="min-h-screen bg-off-white">
       <nav className="bg-white/80 backdrop-blur-xl border-b border-sky-deep/20 px-6 md:px-16 h-[64px] flex items-center justify-between">
         <Link href="/">
-          <Image src="/images/logo.png" alt="Aire" width={120} height={40} className="h-7 w-auto" style={{ mixBlendMode: 'multiply' }} />
+          <Image src="/images/logo-240.webp" alt="Aire" width={120} height={40} className="h-7 w-auto" style={{ mixBlendMode: 'multiply' }} />
         </Link>
         <Link href="/" className="text-[0.78rem] font-medium text-navy-mid hover:text-accent transition-colors duration-200">
           ← Back to Home

@@ -19,7 +19,7 @@ export default function Offer({ sources = homeSources }: { sources?: typeof home
     >
       <div className="mx-auto flex max-w-[760px] flex-col items-center text-center">
         <Image
-          src="/images/logo.png"
+          src="/images/logo-240.webp"
           alt="Aire"
           width={140}
           height={48}

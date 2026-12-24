@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { DM_Sans, DM_Serif_Display } from 'next/font/google'
 import './globals.css'
 import EmailPopup from '@/components/EmailPopup'
 import TikTokPixel from '@/components/TikTokPixel'
@@ -7,6 +8,17 @@ import AttributionCarry from '@/components/AttributionCarry'
 import Measurement from '@/components/Measurement'
 import { SaleProvider } from '@/lib/useSale'
 import { saleActive } from '@/lib/sale'
+
+// Self-hosted at build time. The old @import from fonts.googleapis.com blocked
+// the first paint on two extra connections.
+const sans = DM_Sans({ subsets: ['latin'], axes: ['opsz'], variable: '--font-sans', display: 'swap' })
+const serif = DM_Serif_Display({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://airepouches.com'),
@@ -91,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable}`}>
       <head>
         {/* Buy buttons go to shop.airepouches.com; warm DNS + TLS before the click. */}
         <link rel="preconnect" href="https://shop.airepouches.com" />

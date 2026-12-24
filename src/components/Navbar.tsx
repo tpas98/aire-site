@@ -82,7 +82,7 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
       className={`fixed ${sale ? 'top-9' : 'top-0'} left-0 right-0 z-50 flex items-center justify-between px-4 md:px-16 h-[64px] border-b transition-[background-color,border-color] duration-300 ${clear ? 'bg-transparent border-white/10' : 'bg-white border-sky-deep/20'}`}
     >
       <a href="/">
-        <Image src="/images/logo.png" alt="Aire" width={120} height={40} className="h-7 w-auto transition-[filter] duration-300" style={clear ? { filter: 'brightness(0) invert(1)' } : { mixBlendMode: 'multiply' }} />
+        <Image src="/images/logo-240.webp" alt="Aire" width={120} height={40} className="h-7 w-auto transition-[filter] duration-300" style={clear ? { filter: 'brightness(0) invert(1)' } : { mixBlendMode: 'multiply' }} />
       </a>
       <ul className="hidden md:flex items-center gap-10 list-none">
         {[['Why Aire', '/#why'], ['Ingredients', '/#ingredients'], ['Compare', '/caffeine-free-pouches'], ['FAQ', '/#faq']].map(([item, href]) => (

@@ -86,7 +86,7 @@ export function timeline(name: string, range: 'contain' | 'exit-crossing'): CSSP
 const supported = () => typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'view()')
 
 /** Fallback scrub: where scroll timelines are missing, drive `--p` from useScroll. */
-export function useScrub(ref: RefObject<HTMLElement>, progress: MotionValue<number>, map: (v: number) => number = (v) => v) {
+export function useScrub(ref: RefObject<HTMLElement | null>, progress: MotionValue<number>, map: (v: number) => number = (v) => v) {
   useEffect(() => {
     const el = ref.current
     if (!el || supported()) return

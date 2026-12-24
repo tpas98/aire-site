@@ -38,7 +38,8 @@ const productSchema = {
       '@type': 'OfferShippingDetails',
       shippingRate: {
         '@type': 'MonetaryAmount',
-        value: '0',
+        // One 4-pack is under the $50 free-shipping line: Shopify charges $8.
+        value: '8.00',
         currency: 'USD',
       },
       shippingDestination: {

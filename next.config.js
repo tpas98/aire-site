@@ -28,6 +28,12 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // Vercel serves /public with max-age=0, so repeat visits re-checked every
+      // image. Give a changed image a new filename; the old one can live a week.
+      {
+        source: '/:dir(images|video)/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
       {
         source: '/agents.md',
         headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }],

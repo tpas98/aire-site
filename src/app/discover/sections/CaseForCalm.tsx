@@ -81,6 +81,7 @@ function Stat({ s, i, reduce }: { s: StatData; i: number; reduce: boolean }) {
           color: 'transparent',
           paddingBottom: '0.06em',
         }}
+        role="img"
         aria-label={`${s.to} ${s.countUnit}`}
       >
         <span aria-hidden="true" ref={numRef} className="inline-block" style={{ minWidth: down ? 0 : '2.4ch' }}>

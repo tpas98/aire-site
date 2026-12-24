@@ -23,7 +23,7 @@ const TONE: Record<string, string> = { warm: '#d9715c', grey: '#8794a6', deep: '
 const CARD_SHADOW = '0 1px 1px rgba(26,46,74,0.05), 0 16px 36px -14px rgba(26,46,74,0.24), 0 44px 80px -36px rgba(26,46,74,0.3)'
 const pad2 = (v: number) => String(v).padStart(2, '0')
 
-function useBox(ref: React.RefObject<HTMLElement>) {
+function useBox(ref: React.RefObject<HTMLElement | null>) {
   const [box, setBox] = useState({ w: 360, h: 420 })
   useEffect(() => {
     const el = ref.current
@@ -112,7 +112,7 @@ function sceneCss(box: { w: number; h: number }, tag: string) {
 
 /** Spec footer shared by every card: what it is, where it puts you, one number. */
 function Spec({ kind, state, stat, small, tight = false, dark = false }: { kind: string; state: string; stat: { k: string; v: string }; small: boolean; tight?: boolean; dark?: boolean }) {
-  const dim = dark ? 'text-white/55' : 'text-muted'
+  const dim = dark ? 'text-white/55' : 'text-navy-mid'
   const ink = dark ? 'text-white' : 'text-navy'
   return (
     <div className={`flex items-end justify-between gap-3 ${small ? 'px-4 pb-3 pt-2.5' : 'px-5 pb-4 pt-3.5'}`}>
@@ -182,7 +182,7 @@ function Gauge({ needleX, className = '' }: { needleX: MotionValue<string>; clas
           <span className="absolute left-0 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-navy bg-white shadow-[0_3px_10px_rgba(26,46,74,0.35)]" />
         </motion.div>
       </div>
-      <div className="mt-1.5 flex justify-between text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-muted">
+      <div className="mt-1.5 flex justify-between text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-navy-mid">
         <span>{aisleStory.gauge.left}</span>
         <span className="text-navy">{aisleStory.gauge.mid}</span>
         <span>{aisleStory.gauge.right}</span>

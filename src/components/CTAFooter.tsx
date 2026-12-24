@@ -68,7 +68,7 @@ export function CTA() {
               Learn the Science
             </a>
           </div>
-          <p className="text-[0.65rem] text-white/25 leading-relaxed max-w-[420px]">
+          <p className="text-[0.65rem] text-white/60 leading-relaxed max-w-[420px]">
             † These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.
           </p>
         </FadeUp>
@@ -101,7 +101,7 @@ export function Footer() {
     <footer className="bg-navy border-t border-white/10 px-6 md:px-16 pt-16 pb-10">
       <div className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 md:gap-12 mb-12">
         <div className="col-span-2 md:col-span-1">
-          <Image src="/images/logo.png" alt="Aire" width={100} height={36} className="h-7 w-auto mb-4"
+          <Image src="/images/logo-240.webp" alt="Aire" width={100} height={36} className="h-7 w-auto mb-4"
             style={{ filter: 'brightness(0) invert(1)' }} />
           <p className="text-[0.82rem] text-white/50 leading-[1.75] mb-5">The lifestyle pouch promoting peak enjoyment from every pursuit.<br />No nicotine. No caffeine. Pure balance.</p>
           <div className="flex gap-3">
@@ -122,7 +122,7 @@ export function Footer() {
         </div>
         {Object.entries(footerLinks(buyUrl)).map(([heading, links]) => (
           <div key={heading}>
-            <h4 className="text-[0.64rem] font-semibold tracking-[0.15em] uppercase text-white/30 mb-4">{heading}</h4>
+            <h3 className="text-[0.64rem] font-semibold tracking-[0.15em] uppercase text-white/60 mb-4">{heading}</h3>
             <ul className="space-y-2.5">
               {links.map(({ label, href }) => (
                 <li key={label}><a href={href} className="text-[0.81rem] text-white/50 hover:text-sky-deep transition-colors duration-200">{label}</a></li>
@@ -132,8 +132,8 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between gap-4">
-        <span className="text-[0.71rem] text-white/40">© 2026 Aire. All rights reserved.</span>
-        <span className="text-[0.62rem] text-white/25 max-w-[540px] leading-relaxed">† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</span>
+        <span className="text-[0.71rem] text-white/60">© 2026 Aire. All rights reserved.</span>
+        <span className="text-[0.62rem] text-white/60 max-w-[540px] leading-relaxed">† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</span>
       </div>
     </footer>
   )

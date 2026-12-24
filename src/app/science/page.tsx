@@ -65,7 +65,7 @@ export default function SciencePage() {
 
       <header className="flex items-center justify-between px-6 md:px-16 py-6 border-b border-navy/10">
         <Link href="/">
-          <Image src="/images/logo.png" alt="Aire" width={90} height={36} style={{ mixBlendMode: 'multiply' }} />
+          <Image src="/images/logo-240.webp" alt="Aire" width={90} height={36} style={{ mixBlendMode: 'multiply' }} />
         </Link>
         <Link href="/" className="text-sm text-accent hover:underline">← Back to Home</Link>
       </header>

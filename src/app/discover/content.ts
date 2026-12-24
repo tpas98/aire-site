@@ -99,7 +99,7 @@ export const aisleStory = {
     },
   ],
   aire: {
-    img: '/images/discover/can-34-1600.webp',
+    img: '/images/discover/can-34-900.webp',
     label: 'Aire Calm Mint',
     short: 'Aire',
     stat: { k: 'Stimulants', v: '0 mg' },
