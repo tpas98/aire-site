@@ -15,6 +15,7 @@ const faqData = [
   { question: "Can I use Aire with other supplements or medications?", answer: "While Aire's ingredients are generally considered safe, we recommend consulting your healthcare provider before combining with other supplements or medications, especially if you take SSRIs, anti-anxiety medication, or blood thinners." },
   { question: "How many pouches can I use per day?", answer: "We recommend 4–6 pouches throughout the day. Aire contains no nicotine and no caffeine." },
   { question: "Where do you ship?", answer: "We currently ship within the United States. Orders are packed in 1 to 2 business days and arrive 5 to 7 days after that. Free shipping on orders over $50." },
+  { question: "What is your return policy?", answer: "You can return unopened cans within 30 days of delivery for a refund; you cover return postage. Opened cans can't be returned. If your order arrives damaged, defective, or incorrect, email us within 7 days of delivery for a free replacement or full refund." },
   { question: "How do I contact Aire?", answer: "Have a question that's not covered here? Reach out to us at hello@airepouches.com and we'll get back to you within 24-48 hours." },
 ]
 
@@ -152,6 +153,11 @@ export default function FAQPage() {
           <section>
             <h2 className="font-serif text-[1.4rem] text-navy mb-3">Where do you ship?</h2>
             <p>We currently ship within the United States. Orders are packed in 1 to 2 business days and arrive 5 to 7 days after that. Free shipping on orders over $50.</p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-[1.4rem] text-navy mb-3">What is your return policy?</h2>
+            <p>You can return unopened cans within 30 days of delivery for a refund; you cover return postage. Opened cans can&apos;t be returned. If your order arrives damaged, defective, or incorrect, email us within 7 days of delivery for a free replacement or full refund.</p>
           </section>
 
           <section>
