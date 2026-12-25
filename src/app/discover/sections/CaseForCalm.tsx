@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useReducedMotion } from 'framer-motion'
 import { caseForCalm } from '../content'
-import Dag, { Eyebrow, GRADIENT } from './Dag'
+import Dag, { Eyebrow } from './Dag'
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -20,8 +20,8 @@ function Stat({ s, i, reduce }: { s: StatData; i: number; reduce: boolean }) {
   const bar = useMotionValue(1)
   const [done, setDone] = useState(true)
   const down = s.to < s.from
-  const warm = !down
-  const gradient = warm ? 'linear-gradient(92deg,#d9715c,#e8a35a)' : 'linear-gradient(92deg,#5a9bbf,#2c6f8f)'
+  // Nicotine and caffeine in slate; only Aire's zero gets the blue
+  const gradient = !down ? 'linear-gradient(92deg,#5f7086,#8595a9)' : 'linear-gradient(92deg,#5a9bbf,#2c6f8f)'
 
   // Arm the count after hydration: rewind to the start state.
   useEffect(() => {
@@ -124,7 +124,6 @@ export default function CaseForCalm() {
   const reduce = !!useReducedMotion()
   return (
     <section aria-labelledby="case-title" className="relative overflow-hidden bg-[linear-gradient(180deg,#edf4f9_0%,#ffffff_60%)] px-6 py-24 md:px-16 md:py-36">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ backgroundImage: GRADIENT.spectrumH }} />
       <div className="mx-auto max-w-[1180px]">
         <Eyebrow>{caseForCalm.eyebrow}</Eyebrow>
         <h2 id="case-title" className="mb-12 max-w-[14ch] font-serif leading-[1.02] tracking-[-0.02em] text-navy md:mb-16" style={{ fontSize: 'clamp(2.4rem, 9vw, 5rem)' }}>

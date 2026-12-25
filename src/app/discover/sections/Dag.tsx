@@ -2,35 +2,14 @@
 import { Fragment } from 'react'
 
 /**
- * Shared primitives for /discover.
+ * Shared primitives for the homepage.
  *
- * Colour story used across the page:
- *   warm (salmon -> gold)          = stimulation: nicotine, caffeine, "wired"
- *   deep (slate -> indigo-navy)    = sedation: sleep pouches, "out"
- *   cool (sky-light -> sky -> teal) = calm: Aire, "level"
+ * Colour story: other pouches are metal (graphite, silver, navy, slate) and only
+ * Aire is in colour (sky-light -> sky -> teal). No warm or purple accents.
  */
 export const GRADIENT = {
-  warm: 'linear-gradient(92deg, #e8907e 0%, #f2b48a 45%, #f5d78e 100%)',
-  deep: 'linear-gradient(92deg, #a9b8d8 0%, #7f93c0 55%, #5f74a6 100%)',
   cool: 'linear-gradient(92deg, #c8e6f5 0%, #7ec2df 55%, #84afb5 100%)',
-  /** Wired at the top, level in the middle, out at the bottom. */
-  spectrumV: 'linear-gradient(180deg, #f5d78e 0%, #e8907e 22%, #c8e6f5 46%, #7ec2df 54%, #5f74a6 82%, #2c3e66 100%)',
-  spectrumH: 'linear-gradient(90deg, #f5d78e 0%, #e8907e 22%, #c8e6f5 46%, #7ec2df 54%, #5f74a6 82%, #2c3e66 100%)',
 } as const
-
-export type Tone = 'warm' | 'deep' | 'cool'
-
-/** Gradient-filled text. Falls back to solid colour where background-clip:text is unsupported. */
-export function GradientText({ tone, children, className = '' }: { tone: Tone; children: React.ReactNode; className?: string }) {
-  return (
-    <span
-      className={`bg-clip-text text-transparent [-webkit-background-clip:text] ${className}`}
-      style={{ backgroundImage: GRADIENT[tone] }}
-    >
-      {children}
-    </span>
-  )
-}
 
 /** Renders text, setting each dagger (U+2020) as a small superscript. */
 export default function Dag({ children }: { children: string }) {

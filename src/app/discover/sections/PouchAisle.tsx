@@ -42,11 +42,11 @@ export default function PouchAisle() {
       >
         <div className="relative [mask-image:linear-gradient(180deg,transparent,#000_20%,#000_74%,rgba(0,0,0,0.7)_84%,rgba(0,0,0,0.22)_94%,transparent)] md:[mask-image:linear-gradient(180deg,transparent,#000_22%,#000_74%,rgba(0,0,0,0.75)_85%,rgba(0,0,0,0.25)_95%,transparent)]">
           <picture>
-            <source media="(max-width: 767px)" srcSet="/images/discover/level-water-tall-2.webp" width={1200} height={1600} />
+            <source media="(max-width: 767px)" srcSet="/images/discover/level-water-tall-3.webp" width={1200} height={1600} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               ref={img}
-              src="/images/discover/level-water-wide-2.webp"
+              src="/images/discover/level-water-wide-3.webp"
               alt={alt}
               width={2400}
               height={1350}

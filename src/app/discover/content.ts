@@ -60,11 +60,11 @@ export const aisleStory = {
   title: 'Most pouches tip you one way.',
   /** The section sets the dagger itself, sized for a headline. */
   answer: 'Aire is built to level you out.',
-  alt: 'An orange, a silver and an indigo can tipping over in still water, beside a can of Aire Calm Mint floating level',
+  alt: 'A graphite, a silver and a navy can tipping over in still water, beside a can of Aire Calm Mint floating level',
   steps: [
-    { key: 'energy', x: 4, swatch: '#d9822f', title: 'Energy pouches wind you up.', sub: 'Many have 100\u2013200\u00a0mg of caffeine a pouch.' },
+    { key: 'energy', x: 4, swatch: '#3b424d', title: 'Energy pouches wind you up.', sub: 'Many have 100\u2013200\u00a0mg of caffeine a pouch.' },
     { key: 'nicotine', x: 27.7, swatch: '#aab3bf', title: 'Nicotine pouches wear off fast.', sub: 'About two hours, so the next one comes sooner.' },
-    { key: 'sleep', x: 51.4, swatch: '#3d4078', title: 'Sleep pouches knock you out.', sub: 'Melatonin. Great at 11\u00a0p.m. Not at 2\u00a0p.m.' },
+    { key: 'sleep', x: 51.4, swatch: '#22375a', title: 'Sleep pouches knock you out.', sub: 'Melatonin. Great at 11\u00a0p.m. Not at 2\u00a0p.m.' },
   ],
   aire: {
     x: 76.5,
@@ -176,7 +176,7 @@ export const inside = {
   images: ['/images/discover/ing-theanine.webp', '/images/discover/ing-rhodiola.webp', '/images/discover/ing-tyrosine.webp', '/images/discover/ing-saffron.webp'],
   titleLine1: 'Four ingredients.',
   titleLine2: 'Zero stimulants.',
-  alt: 'Green tea leaves, rhodiola root, white L-Tyrosine crystals and a saffron crocus floating on dark, still water',
+  alt: 'An open can of Aire Calm Mint on dark, still water, filled with white pouches, its lid resting behind it',
   note: 'All four are in every pouch: 185 mg of AireComplex Blend.',
   items: [
     { name: 'L-Theanine', from: 'From green tea', known: 'Supports a relaxed but alert state, without drowsiness.†' },

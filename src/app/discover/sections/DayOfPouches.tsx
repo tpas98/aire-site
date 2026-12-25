@@ -18,7 +18,7 @@ const HOURS = 12
 const W = 1200
 const H = 200
 /** Each line takes the colour of its can in the section above. */
-const COLOR: Record<Key, string> = { nic: '#c9d3df', caf: '#f2a14a', aire: '#7ec2df' }
+const COLOR: Record<Key, string> = { nic: '#8fa1b8', caf: '#e4eaf1', aire: '#7ec2df' }
 
 const ease = (x: number) => x * x * (3 - 2 * x)
 
