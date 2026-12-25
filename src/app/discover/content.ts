@@ -54,38 +54,26 @@ export const spinLines = [
 ] as const
 
 /**
- * The pouch-aisle story: the other three kinds of pouch as unbranded, tilted
- * cans (AI-generated, no marks), then Aire, level. `img` is the phone crop of
- * three-tilted-cans.webp, which desktop shows whole.
+ * The pouch-aisle story, in one picture: three unbranded cans tipping over in
+ * still water, and Aire floating level. `x` is the left edge of each can in
+ * the desktop picture (% of its width); `swatch` is the can's colour, which
+ * keys the list on phones, where the captions sit below the picture.
  */
 export const aisleStory = {
   title: 'Most pouches tip you one way.',
+  /** The section sets the dagger itself, sized for a headline. */
+  answer: 'Aire is built to level you out.',
+  alt: 'An orange, a silver and an indigo can tipping over in still water, beside a can of Aire Calm Mint floating level',
   steps: [
-    {
-      key: 'energy',
-      img: '/images/discover/other-energy.webp',
-      title: 'Energy pouches wind you up.',
-      sub: 'Many have 100\u2013200\u00a0mg of caffeine a pouch.',
-    },
-    {
-      key: 'nicotine',
-      img: '/images/discover/other-nicotine.webp',
-      title: 'Nicotine pouches wear off fast.',
-      sub: 'About two hours, so the next one comes sooner.',
-    },
-    {
-      key: 'sleep',
-      img: '/images/discover/other-sleep.webp',
-      title: 'Sleep pouches knock you out.',
-      sub: 'Melatonin. Great at 11\u00a0p.m. Not at 2\u00a0p.m.',
-    },
+    { key: 'energy', x: 4, swatch: '#d9822f', title: 'Energy pouches wind you up.', sub: 'Many have 100\u2013200\u00a0mg of caffeine a pouch.' },
+    { key: 'nicotine', x: 27.7, swatch: '#aab3bf', title: 'Nicotine pouches wear off fast.', sub: 'About two hours, so the next one comes sooner.' },
+    { key: 'sleep', x: 51.4, swatch: '#3d4078', title: 'Sleep pouches knock you out.', sub: 'Melatonin. Great at 11\u00a0p.m. Not at 2\u00a0p.m.' },
   ],
   aire: {
-    img: '/images/discover/can-34-1600.webp',
-    imgSmall: '/images/discover/can-34-900.webp',
-    /** The section sets the dagger itself, sized for a headline. */
-    title: 'Aire is built to level you out.',
-    sub: 'No nicotine. No caffeine. No stimulants. Four ingredients for calm, clear focus.\u2020',
+    x: 76.5,
+    swatch: '#a9dcf0',
+    title: 'No nicotine, caffeine or stimulants.',
+    sub: 'Four ingredients for calm, clear focus.\u2020',
     cta: 'Try Aire',
   },
 }
@@ -174,7 +162,7 @@ export const dayOfPouches: { title: string; caption: string; lines: DayLine[]; h
       body: 'A spike, then the slide.',
       notes: [
         { hour: 13, text: 'The 1 p.m. slide', below: true },
-        { hour: 19.7, text: 'Still in you at 8 p.m.', end: true, clear: 16 },
+        { hour: 19.6, text: 'Still in you at 8 p.m.', end: true, clear: 16 },
       ],
     },
     { key: 'aire', name: 'Aire', body: 'Built to keep you level.\u2020', notes: [] },

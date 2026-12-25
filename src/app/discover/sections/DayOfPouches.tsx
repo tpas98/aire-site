@@ -6,9 +6,9 @@ import Dag from './Dag'
 
 /**
  * "A day of pouches": one day, three lines, one above the other. All three
- * share the same hours and the same height scale, and each runs off the right
- * edge of the screen. The day draws itself once, morning to night, and the Aire
- * can sits on its own line.
+ * share the same hours and the same height scale. Nicotine and caffeine move
+ * across the night sky; Aire's line is the horizon of the water below, where
+ * the can floats. The day draws itself once, morning to night.
  */
 type Key = (typeof dayOfPouches.lines)[number]['key']
 const START = 8
@@ -40,7 +40,6 @@ const nic = (h: number) => {
   return 0.12 + 0.6 * ((1 - Math.exp(-(dt - PEAK) / 0.95)) / (1 - Math.exp(-(2 - PEAK) / 0.95)))
 }
 const caf = through([[8, 0.5], [9.2, 0.06], [13, 0.84], [14.8, 0.14], [22, 0.46]])
-const aire = (h: number) => 0.5 + 0.018 * Math.sin((h - START) * 0.95) * (1 - ease(Math.min(1, (h - START) / 6)))
 
 /** Rounds every corner: a small moving average over the raw shape. */
 const soften = (f: (h: number) => number, r: number) => (h: number) => {
@@ -48,7 +47,7 @@ const soften = (f: (h: number) => number, r: number) => (h: number) => {
   for (let k = -6; k <= 6; k++) sum += f(Math.max(START, h + (k / 6) * r))
   return sum / 13
 }
-const FN: Record<Key, (h: number) => number> = { nic: soften(nic, 0.13), caf: soften(caf, 0.2), aire }
+const FN: Record<Key, (h: number) => number> = { nic: soften(nic, 0.13), caf: soften(caf, 0.2), aire: () => 0.5 }
 
 const STEPS = 360
 const LINE = Object.fromEntries(
@@ -60,93 +59,102 @@ const LINE = Object.fromEntries(
 
 const at = (h: number) => `${((h - START) / HOURS) * 100}%`
 
+const EDGE = 'md:pl-[max(4rem,calc((100vw-1180px)/2))]'
+const LANE = 'md:grid md:grid-cols-[250px_minmax(0,1fr)] md:gap-x-10'
+/** Where the horizon sits in night-water.webp, from its top edge. */
+const HORIZON = '28.2%'
+
+function Name({ line }: { line: (typeof dayOfPouches.lines)[number] }) {
+  return (
+    <>
+      <h3 className="font-serif text-[1.6rem] leading-tight tracking-[-0.01em] md:text-[2.1rem]" style={{ color: line.key === 'aire' ? '#c8e6f5' : COLOR[line.key] }}>{line.name}</h3>
+      <p className="mt-0.5 text-[1rem] leading-[1.5] text-white/85"><Dag>{line.body}</Dag></p>
+    </>
+  )
+}
+
 export default function DayOfPouches() {
   const reduce = !!useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.35 })
+  const inView = useInView(ref, { once: true, amount: 0.3 })
   // The finished chart is the initial markup; it is only hidden once JS can draw it.
   const [armed, setArmed] = useState(false)
   useEffect(() => setArmed(!reduce), [reduce])
   const drawn = !armed || inView
+  const draw = {
+    clipPath: drawn ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)',
+    transition: drawn && armed ? 'clip-path 3.2s cubic-bezier(0.45,0.05,0.35,1)' : undefined,
+  }
+  const moving = dayOfPouches.lines.filter((l) => l.key !== 'aire')
+  const level = dayOfPouches.lines.find((l) => l.key === 'aire')!
 
   return (
-    <section id="day" aria-labelledby="day-title" className="overflow-hidden bg-ink bg-[linear-gradient(100deg,#1a3252_0%,#0f1d33_45%,#0a1424_80%)] pb-20 pt-24 text-white md:pb-28 md:pt-32">
-      <div className="px-6 md:pl-[max(4rem,calc((100vw-1180px)/2))]">
-        <h2 id="day-title" className="font-serif text-[clamp(2.6rem,11vw,3.4rem)] leading-[1.02] tracking-[-0.02em] md:text-[clamp(2.8rem,5.2vw,5rem)]">
-          {dayOfPouches.title}
-        </h2>
-      </div>
+    <section id="day" aria-labelledby="day-title" className="relative overflow-hidden bg-ink pt-24 text-white md:pt-32">
+      <h2 id="day-title" className={`px-6 font-serif text-[clamp(2.6rem,11vw,3.4rem)] leading-[1.02] tracking-[-0.022em] md:text-[clamp(2.8rem,5.2vw,5.4rem)] ${EDGE}`}>
+        {dayOfPouches.title}
+      </h2>
 
-      <div ref={ref} className="mt-12 md:mt-16 md:pl-[max(4rem,calc((100vw-1180px)/2))]">
-        {dayOfPouches.lines.map((l) => (
-          <div key={l.key} className="mb-10 md:mb-0 md:grid md:grid-cols-[250px_minmax(0,1fr)] md:items-center md:gap-x-10">
-            <div className="px-6 md:px-0">
-              <h3 className="font-serif text-[1.7rem] leading-tight md:text-[2rem]" style={{ color: COLOR[l.key] }}>{l.name}</h3>
-              <p className="mt-1 max-w-[34ch] text-[1rem] leading-[1.5] text-white/75"><Dag>{l.body}</Dag></p>
-            </div>
-
-            <div aria-hidden="true" className="relative mt-5 h-[140px] md:mt-0 md:h-[clamp(200px,17vw,270px)]">
-              <div className="absolute inset-x-0 top-1/2 h-px bg-white/15" />
-              <div
-                className="absolute -inset-y-6 inset-x-0"
-                style={{
-                  clipPath: drawn ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)',
-                  transition: drawn && armed ? 'clip-path 3.2s cubic-bezier(0.45,0.05,0.35,1)' : undefined,
-                }}
-              >
+      <div ref={ref} className={`relative z-10 mt-12 md:mt-14 ${EDGE}`}>
+        {moving.map((l) => (
+          <div key={l.key} className={`mb-10 md:mb-0 md:items-center ${LANE}`}>
+            <div className="px-6 md:px-0"><Name line={l} /></div>
+            <div aria-hidden="true" className="relative mt-6 h-[130px] md:mt-0 md:h-[clamp(190px,15.5vw,250px)]">
+              <div className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-white/20 to-white/5" />
+              <div className="absolute -inset-y-6 inset-x-0" style={draw}>
                 <div className="absolute inset-x-0 inset-y-6">
-                  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-full w-full overflow-visible">
-                    <defs>
-                      <linearGradient id={`day-${l.key}`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2={H}>
-                        <stop offset="0" stopColor={COLOR[l.key]} stopOpacity="0.42" />
-                        <stop offset="0.5" stopColor={COLOR[l.key]} stopOpacity="0.06" />
-                        <stop offset="1" stopColor={COLOR[l.key]} stopOpacity="0.42" />
-                      </linearGradient>
-                    </defs>
-                    {/* Shade the distance from level */}
-                    <path d={`M0,${H / 2}L${LINE[l.key]}L${W},${H / 2}Z`} fill={`url(#day-${l.key})`} />
-                    <path d={`M${LINE[l.key]}`} fill="none" stroke={COLOR[l.key]} strokeWidth={l.key === 'aire' ? 4 : 2.25} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 block h-full w-full overflow-visible opacity-30 blur-[8px]">
+                    <path d={`M${LINE[l.key]}`} fill="none" stroke={COLOR[l.key]} strokeWidth={5} vectorEffect="non-scaling-stroke" />
+                  </svg>
+                  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 block h-full w-full overflow-visible">
+                    <path d={`M${LINE[l.key]}`} fill="none" stroke={COLOR[l.key]} strokeWidth={1.75} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                   </svg>
                   {l.notes.map((note) => (
                     <span
                       key={note.text}
                       className={`absolute whitespace-nowrap text-[0.82rem] leading-none text-white/75 md:text-[0.9rem] ${note.end ? '-translate-x-full' : '-translate-x-1/2'}`}
-                      style={{ left: at(note.hour), top: `calc(${FN[l.key](note.clear ?? note.hour) * 100}% + ${note.below ? 10 : -22}px)` }}
+                      style={{ left: at(note.hour), top: `calc(${FN[l.key](note.clear ?? note.hour) * 100}% + ${note.below ? 12 : -24}px)` }}
                     >
                       {note.text}
                     </span>
                   ))}
                 </div>
               </div>
-              {l.key === 'aire' && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src="/images/discover/can-34-900.webp"
-                  alt=""
-                  width={900}
-                  height={611}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute left-[74%] top-1/2 h-auto w-[150px] -translate-x-1/2 -translate-y-[78%] md:w-[clamp(200px,19vw,300px)]"
-                  style={{ opacity: drawn ? 1 : 0, transition: drawn && armed ? 'opacity 0.7s ease 2.1s' : undefined }}
-                />
-              )}
             </div>
           </div>
         ))}
-
-        <div className="md:grid md:grid-cols-[250px_minmax(0,1fr)] md:gap-x-10">
-          <div aria-hidden="true" className="relative h-5 text-[0.85rem] text-white/60 md:col-start-2">
-            {dayOfPouches.hours.map((h) => (
-              <span key={h.at} className={`absolute whitespace-nowrap ${h.at === START ? 'left-6 md:left-0' : '-translate-x-1/2'}`} style={h.at === START ? undefined : { left: at(h.at) }}>
-                {h.label}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
 
-      <p className="mt-10 px-6 text-[0.85rem] text-white/60 md:pl-[max(4rem,calc((100vw-1180px)/2))]">{dayOfPouches.caption}</p>
+      {/* Aire's line is the horizon itself */}
+      <div className="relative -mt-6 h-[460px] md:-mt-[2vw] lg:-mt-[7vw] md:aspect-[2400/1120] md:h-auto">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/discover/night-water.webp"
+          alt="A can of Aire Calm Mint floating level on still water at night"
+          width={2400}
+          height={1120}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[76%_50%] [mask-image:linear-gradient(180deg,transparent,#000_26%,#000_86%,transparent)]"
+        />
+        <div className={`absolute inset-x-0 px-6 pb-4 md:px-0 md:pb-5 ${EDGE}`} style={{ bottom: `calc(100% - ${HORIZON})` }}>
+          <Name line={level} />
+        </div>
+        <div aria-hidden="true" className="absolute inset-x-0" style={{ top: HORIZON }}>
+          <div className="h-[2px] w-full -translate-y-1/2 bg-[linear-gradient(90deg,#7ec2df_0%,#c8e6f5_70%,#7ec2df_100%)] shadow-[0_0_14px_1px_rgba(126,194,223,0.7)]" style={draw} />
+          <div className={`mt-3 ${EDGE}`}>
+            <div className={LANE}>
+              <div className="relative h-5 text-[0.82rem] text-white md:col-start-2 md:text-[0.9rem]">
+                {dayOfPouches.hours.map((h) => (
+                  <span key={h.at} className={`absolute whitespace-nowrap ${h.at === START ? 'left-6 md:left-0' : '-translate-x-1/2'}`} style={h.at === START ? undefined : { left: at(h.at) }}>
+                    {h.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      <p className={`relative px-6 pb-16 pt-5 text-[0.82rem] text-white/60 md:absolute md:bottom-12 md:left-0 md:p-0 ${EDGE}`}>{dayOfPouches.caption}</p>
     </section>
   )
 }

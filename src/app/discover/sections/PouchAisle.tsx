@@ -1,82 +1,74 @@
 'use client'
-import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useBuyUrl } from '@/lib/useSale'
 import { aisleStory } from '../content'
 import Dag from './Dag'
 
 /**
- * The pouch aisle, told in one picture. The other three cans hang tilted in a
- * single sky; below them the sky clears and the Aire can swings from the same
- * tilt to dead level, once. That settle is the only motion in the section.
+ * The pouch aisle in one picture: three plain cans tipping over in still
+ * water, Aire floating level. The picture is rendered from the Aire can model
+ * and its mist is the page colour (#edf4f9), so it has no visible edge.
+ * Desktop hangs each caption from the left edge of its can; phones get an
+ * upright version of the scene with the captions listed below.
  */
-const TITLE = 'font-serif tracking-[-0.02em] text-navy'
-/** The tilt of the other cans in the artwork, so Aire starts where they are. */
-const TILT = 24
-
 export default function PouchAisle() {
   const buyUrl = useBuyUrl()
   const reduce = !!useReducedMotion()
-  const { title, steps, aire } = aisleStory
+  const { title, answer, alt, steps, aire } = aisleStory
 
   return (
-    <section id="why" aria-labelledby="why-title" className="relative overflow-hidden bg-[linear-gradient(180deg,#8fc3ee_0%,#86bbe9_52%,#dcebf7_72%,#edf4f9_100%)] md:bg-none md:bg-[#edf4f9]">
-      {/* Desktop: the whole picture, dissolving into the page colour */}
-      <div className="absolute inset-x-0 top-0 hidden md:block" aria-hidden="true">
-        <div className="relative aspect-[1672/1131] w-full [mask-image:linear-gradient(180deg,#000_58%,rgba(0,0,0,0.72)_70%,rgba(0,0,0,0.3)_83%,rgba(0,0,0,0.08)_93%,transparent_100%)]">
-          <Image src="/images/discover/three-tilted-cans.webp" alt="" fill sizes="100vw" quality={85} className="object-cover" />
-        </div>
-      </div>
+    <section id="why" aria-labelledby="why-title" className="relative overflow-hidden bg-[#edf4f9] pb-20 md:pb-[5vw]">
+      <h2
+        id="why-title"
+        className="relative z-10 px-6 pt-24 font-serif text-[clamp(2.3rem,10vw,3.2rem)] leading-[1.06] tracking-[-0.022em] text-navy md:px-[4vw] md:pt-[7vw] md:text-[4.7vw]"
+      >
+        <span className="block text-balance">{title}</span>
+        <span className="mt-3 block text-balance text-[#2c6f8f] md:mt-0">
+          {answer}
+          <sup aria-hidden="true" className="relative -top-[0.8em] ml-0.5 align-baseline text-[0.32em] leading-none">†</sup>
+        </span>
+      </h2>
 
-      <div className="relative">
-        <h2
-          id="why-title"
-          className={`${TITLE} px-6 pt-24 text-[clamp(2.6rem,11vw,3.4rem)] leading-[1.02] md:px-0 md:pt-[8.2vw] md:text-center md:text-[clamp(2.8rem,5.2vw,6rem)]`}
-        >
-          {title}
-        </h2>
+      <motion.div
+        initial={reduce ? false : { scale: 1.045 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
+        className="-mt-10 md:absolute md:inset-x-0 md:top-[7vw] md:mt-0"
+      >
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/discover/level-water-tall.webp" width={1200} height={1600} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/discover/level-water-wide.webp"
+            alt={alt}
+            width={2400}
+            height={1350}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full [mask-image:linear-gradient(180deg,transparent,#000_20%,#000_74%,rgba(0,0,0,0.7)_84%,rgba(0,0,0,0.22)_94%,transparent)] md:[mask-image:linear-gradient(180deg,transparent,#000_22%,#000_74%,rgba(0,0,0,0.75)_85%,rgba(0,0,0,0.25)_95%,transparent)]"
+          />
+        </picture>
+      </motion.div>
 
-        {/* Each caption hangs under its can: columns are spaced like the cans in the artwork */}
-        <ul className="mt-6 md:mt-[41vw] md:grid md:grid-cols-[repeat(3,29.6vw)] md:pl-[6.1vw]">
-          {steps.map((s) => (
-            <li key={s.key} className="relative pb-10 md:pb-0 md:text-center">
-              <div className="relative -mb-16 aspect-[10/11] w-full [mask-image:linear-gradient(180deg,transparent_0%,#000_20%,#000_72%,transparent_100%)] md:hidden">
-                <Image src={s.img} alt="" fill sizes="100vw" className="object-cover object-[50%_40%]" />
-              </div>
-              <div className="relative px-6 md:mx-auto md:max-w-[300px] md:px-3">
-                <h3 className="text-balance font-serif text-[1.7rem] leading-[1.12] tracking-[-0.01em] text-navy md:text-[clamp(1.35rem,1.9vw,1.9rem)]">{s.title}</h3>
-                <p className="mt-2 text-balance text-[1rem] leading-[1.5] text-navy md:text-[1.02rem]">{s.sub}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mx-auto max-w-[1180px] px-6 pb-24 pt-16 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-x-16 md:px-16 md:pb-36 md:pt-40 xl:px-0">
-          <div className="relative order-2 mb-10 md:mb-0">
-            <span aria-hidden="true" className="absolute inset-x-[10%] bottom-[-3%] h-[14%] rounded-[50%] bg-navy/35 blur-2xl" />
-            <motion.div
-              initial={reduce ? false : { rotate: TILT }}
-              whileInView={{ rotate: 0 }}
-              viewport={{ once: true, amount: 0.7 }}
-              transition={{ type: 'spring', stiffness: 14, damping: 4, mass: 1.1, delay: 0.15 }}
-              className="relative"
-            >
-              <picture>
-                <source media="(max-width: 767px)" srcSet={aire.imgSmall} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={aire.img} alt="A can of Aire Calm Mint, sitting level" width={1600} height={1086} loading="lazy" decoding="async" className="h-auto w-full" />
-              </picture>
-            </motion.div>
-          </div>
-          <div>
-            <h3 className={`${TITLE} text-balance text-[clamp(2.6rem,11vw,3.4rem)] leading-[1.02] md:text-[clamp(2.8rem,4.6vw,4.4rem)]`}>{aire.title}<sup aria-hidden="true" className="relative -top-[0.75em] ml-0.5 align-baseline text-[0.36em] leading-none">†</sup></h3>
-            <p className="mt-5 max-w-[36ch] text-[1.05rem] leading-[1.55] text-navy-mid md:text-[1.12rem]"><Dag>{aire.sub}</Dag></p>
-            <a href={buyUrl} className="mt-8 inline-block rounded-full bg-navy px-8 py-4 text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-navy-mid">
-              {aire.cta}
-            </a>
-          </div>
-        </div>
-      </div>
+      <ul className="relative z-10 -mt-6 px-6 md:mt-[28.4vw] md:h-[15vw] md:min-h-[210px] md:px-0">
+        {[...steps, aire].map((s) => (
+          <li
+            key={s.title}
+            style={{ '--x': `${s.x}%` } as React.CSSProperties}
+            className="relative py-5 pl-7 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-navy/10 md:absolute md:left-[var(--x)] md:top-0 md:w-[19vw] md:!border-0 md:p-0"
+          >
+            <span aria-hidden="true" className="absolute left-0 top-[1.72rem] h-3 w-3 rounded-full md:hidden" style={{ background: s.swatch }} />
+            <h3 className="text-balance font-serif text-[1.4rem] leading-[1.18] tracking-[-0.01em] text-navy md:text-[clamp(1.15rem,1.75vw,2.1rem)]">{s.title}</h3>
+            <p className="mt-1.5 text-balance text-[1rem] leading-[1.5] text-navy md:mt-[0.6vw] md:max-w-[17vw] md:text-[clamp(0.9rem,1.08vw,1.25rem)]"><Dag>{s.sub}</Dag></p>
+            {'cta' in s && (
+              <a href={buyUrl} className="mt-6 inline-block rounded-full bg-navy px-8 py-3.5 text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-navy-mid md:mt-[1.4vw]">
+                {s.cta}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
