@@ -41,3 +41,18 @@ export const heroTall: WaterScene = {
   swell: 0.16,
   glint: 0.1,
 }
+/** The ingredients, seen from above through a flat camera */
+export const insideWide: WaterScene = {
+  mask: `${DIR}ingredients-water-wide-cans.webp`,
+  camera: { el: 62, d: 60, ty: 0, tz: 0, ortho: 23, shift: 0, fit: 'w' },
+  cans: [[4.6, 13.81, 1], [-4.83, 4.69, 1], [4.83, -3.91, 1], [-4.6, -13.02, 1]],
+  swell: 0.13,
+  glint: 0.12,
+}
+export const insideTall: WaterScene = {
+  mask: `${DIR}ingredients-water-tall-cans.webp`,
+  camera: { el: 62, d: 60, ty: 0, tz: 0, ortho: 10.5, shift: 0, fit: 'w' },
+  cans: [[0.21, 20.22, 1], [0, 6.9, 1], [0, -6.18, 1], [0, -19.27, 1]],
+  swell: 0.1,
+  glint: 0.12,
+}

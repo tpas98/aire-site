@@ -16,8 +16,11 @@ import { useEffect, useRef, type RefObject } from 'react'
 export type WaterScene = {
   /** Can cut-out, same framing as the picture */
   mask: string
-  /** Render camera: elevation in degrees, distance, target (y, z), lens, vertical shift */
-  camera: { el: number; d: number; ty: number; tz: number; lens: number; shift: number; fit: 'w' | 'h' }
+  /**
+   * Render camera: elevation in degrees, distance, target (y, z), lens, vertical shift.
+   * `ortho` is the width of a flat (orthographic) view instead of a lens.
+   */
+  camera: { el: number; d: number; ty: number; tz: number; lens?: number; ortho?: number; shift: number; fit: 'w' | 'h' }
   /** Where the cans touch the water, and how strongly each one sends out rings */
   cans: [x: number, y: number, strength: number][]
   /** Overall movement, and how much passing crests catch the light */
@@ -29,10 +32,10 @@ const VERT = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.
 const FRAG = `precision highp float;
 varying vec2 v;
 uniform sampler2D img,cut;
-uniform float t,aspect,shift,k,fitH,swell,glint,ease;
+uniform float t,aspect,shift,k,fitH,ortho,swell,glint,ease;
 uniform vec3 eye,fwd,up,cans[4];
 vec2 toUv(vec3 q){
-  vec3 r=q-eye; float z=dot(r,fwd);
+  vec3 r=q-eye; float z=ortho>.5?1.:dot(r,fwd);
   vec2 s=vec2(r.x,dot(r,up))/z/k;
   s=fitH>.5?vec2(s.x/aspect,s.y-shift):vec2(s.x,(s.y-shift)*aspect);
   return vec2(s.x+.5,.5-s.y);
@@ -40,12 +43,14 @@ vec2 toUv(vec3 q){
 void main(){
   vec2 s=vec2(v.x-.5,.5-v.y);
   s=fitH>.5?vec2(s.x*aspect,s.y+shift):vec2(s.x,s.y/aspect+shift);
-  vec3 ray=normalize(fwd+vec3(1.,0.,0.)*s.x*k+up*s.y*k);
+  vec3 off=vec3(1.,0.,0.)*s.x*k+up*s.y*k;
+  vec3 from=ortho>.5?eye+off:eye;
+  vec3 ray=ortho>.5?fwd:normalize(fwd+off);
   vec2 c=texture2D(cut,v).rg;
   float water=(1.-c.r)*smoothstep(.004,.03,-ray.z);
   if(water<=0.){gl_FragColor=vec4(0.);return;}
-  vec3 g=eye+ray*(eye.z/-ray.z);
-  float far=1./(1.+pow(length(g-eye)/70.,2.));
+  vec3 g=from+ray*(from.z/-ray.z);
+  float far=ortho>.5?1.:1./(1.+pow(length(g-eye)/70.,2.));
   // long, slow swell: four crossing waves
   vec2 w=vec2(0.);
   w+=vec2(.8,.6)*sin(dot(g.xy,vec2(.8,.6))*.55+t*.62);
@@ -100,13 +105,14 @@ function start(canvas: HTMLCanvasElement, picture: HTMLImageElement, mask: HTMLI
     for (const [k, val] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, val)
   })
   const u = (n: string) => gl.getUniformLocation(prog, n)
-  const { el, d, ty, tz, lens, shift, fit } = scene.camera
+  const { el, d, ty, tz, lens = 50, ortho, shift, fit } = scene.camera
   const e = (el * Math.PI) / 180
   gl.uniform1i(u('img'), 0)
   gl.uniform1i(u('cut'), 1)
   gl.uniform1f(u('aspect'), picture.naturalWidth / picture.naturalHeight)
   gl.uniform1f(u('shift'), shift)
-  gl.uniform1f(u('k'), 36 / lens)
+  gl.uniform1f(u('k'), ortho ?? 36 / lens)
+  gl.uniform1f(u('ortho'), ortho ? 1 : 0)
   gl.uniform1f(u('fitH'), fit === 'h' ? 1 : 0)
   gl.uniform1f(u('swell'), scene.swell)
   gl.uniform1f(u('glint'), scene.glint)
@@ -131,6 +137,16 @@ function start(canvas: HTMLCanvasElement, picture: HTMLImageElement, mask: HTMLI
     },
     draw(s: number) {
       const x = Math.min(s / EASE_IN, 1)
+      // A picture much taller than the screen: draw only the part in view, plus a margin for scrolling
+      const box = canvas.getBoundingClientRect()
+      if (box.height > window.innerHeight * 1.5) {
+        const px = canvas.height / box.height
+        const top = Math.max(0, -box.top - 200)
+        const bottom = Math.min(box.height, window.innerHeight - box.top + 200)
+        if (bottom <= top) return
+        gl.enable(gl.SCISSOR_TEST)
+        gl.scissor(0, Math.floor((box.height - bottom) * px), canvas.width, Math.ceil((bottom - top) * px))
+      } else gl.disable(gl.SCISSOR_TEST)
       gl.uniform1f(ut, s)
       gl.uniform1f(ue, x * x * (3 - 2 * x))
       gl.drawArrays(gl.TRIANGLES, 0, 3)

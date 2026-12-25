@@ -174,9 +174,10 @@ export const dayOfPouches: { title: string; caption: string; lines: DayLine[]; h
 
 export const inside = {
   images: ['/images/discover/ing-theanine.webp', '/images/discover/ing-rhodiola.webp', '/images/discover/ing-tyrosine.webp', '/images/discover/ing-saffron.webp'],
-  eyebrow: 'What’s inside',
-  title: 'Four ingredients. Zero stimulants.',
-  note: 'AireComplex Blend: 185 mg per pouch.',
+  titleLine1: 'Four ingredients.',
+  titleLine2: 'Zero stimulants.',
+  alt: 'Green tea leaves, rhodiola root, white L-Tyrosine crystals and a saffron crocus floating on dark, still water',
+  note: 'All four are in every pouch: 185 mg of AireComplex Blend.',
   items: [
     { name: 'L-Theanine', from: 'From green tea', known: 'Supports a relaxed but alert state, without drowsiness.†' },
     { name: 'Rhodiola Rosea', from: 'Arctic adaptogen root', known: 'Supports resilience to everyday stress and mental fatigue.†' },
