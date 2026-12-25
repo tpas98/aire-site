@@ -11,7 +11,6 @@ export const UPDATED = '2026-12-23'
 export const UPDATED_LABEL = 'December 2026'
 
 export const intro = {
-  eyebrow: 'Pouch guide',
   title: 'Caffeine-free pouches, compared.',
   answer:
     'Pouches without caffeine come in five main kinds: calm, focus, sleep, flavor-only and nicotine. They do very different jobs, and some still contain a stimulant. Check the main active before you check the flavor.',
@@ -30,23 +29,21 @@ export type Row = {
 }
 
 export const table = {
-  eyebrow: 'Side by side',
   title: 'What’s actually in each kind.',
   cols: { active: 'Main active', caffeine: 'Caffeine', nicotine: 'Nicotine', bestFor: 'Pick it for' },
   rows: [
     { name: 'Calm pouches', example: 'Aire', tone: '#7ec2df', active: 'L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron', caffeine: 'None', nicotine: 'None', bestFor: 'Calm, clear focus, day or night†', aire: true },
-    { name: 'Focus pouches', tone: '#f5d78e', active: 'Often paraxanthine, a stimulant the body makes from caffeine', caffeine: 'Varies. Some have none', nicotine: 'None', bestFor: 'A lift' },
-    { name: 'Sleep pouches', tone: '#5f74a6', active: 'Melatonin, sometimes with herbs', caffeine: 'None', nicotine: 'None', bestFor: 'Bedtime only' },
-    { name: 'Flavor-only pouches', tone: '#84afb5', active: 'None. Just flavor', caffeine: 'None', nicotine: 'None', bestFor: 'Something minty to have in' },
-    { name: 'Nicotine pouches', tone: '#8794a6', active: 'Nicotine', caffeine: 'Rarely any', nicotine: 'Yes', bestFor: 'Adults who already use nicotine' },
-    { name: 'Energy pouches', tone: '#e8907e', active: 'Caffeine', caffeine: 'Many have 100 to 200 mg', nicotine: 'None', bestFor: 'Energy. Not caffeine-free' },
+    { name: 'Focus pouches', tone: '#5f7086', active: 'Often paraxanthine, a stimulant the body makes from caffeine', caffeine: 'Varies. Some have none', nicotine: 'None', bestFor: 'A lift' },
+    { name: 'Sleep pouches', tone: '#22375a', active: 'Melatonin, sometimes with herbs', caffeine: 'None', nicotine: 'None', bestFor: 'Bedtime only' },
+    { name: 'Flavor-only pouches', tone: '#c5ced8', active: 'None. Just flavor', caffeine: 'None', nicotine: 'None', bestFor: 'Something minty to have in' },
+    { name: 'Nicotine pouches', tone: '#97a3b2', active: 'Nicotine', caffeine: 'Rarely any', nicotine: 'Yes', bestFor: 'Adults who already use nicotine' },
+    { name: 'Energy pouches', tone: '#3b424d', active: 'Caffeine', caffeine: 'Many have 100 to 200 mg', nicotine: 'None', bestFor: 'Energy. Not caffeine-free' },
   ] as Row[],
   footnote:
     'Typical products in each category, from product labels and listings checked in December 2026. Individual products vary, so read the label on the one you’re buying.',
 }
 
 export const catchSection = {
-  eyebrow: 'The catch',
   title: 'Caffeine-free doesn’t always mean stimulant-free.',
   body: [
     'Some focus pouches say “caffeine-free” on the can and use paraxanthine instead. Paraxanthine is the main thing your body turns caffeine into.',
@@ -56,7 +53,6 @@ export const catchSection = {
 }
 
 export const checks = {
-  eyebrow: 'Before you buy',
   title: 'Four things to check on the label.',
   items: [
     { title: 'The main active', body: 'It tells you what the pouch is for. If you can’t find one, it’s probably flavor only.' },
@@ -67,7 +63,6 @@ export const checks = {
 }
 
 export const aire = {
-  eyebrow: 'Where Aire fits',
   title: 'Made for calm, not a lift.',
   body: 'Each Aire pouch has a 185 mg blend of four ingredients. We don’t list an amount for each one, because the can gives only the total. There’s no nicotine, no caffeine, no sugar and no melatonin.',
   facts: [

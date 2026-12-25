@@ -47,12 +47,12 @@ export default function StickyMobileCTA({
         >
           <div className="bg-navy border-t border-white/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
             <div className="flex flex-col">
-              <span className="text-[0.72rem] text-white/50 font-light">{label}</span>
+              <span className="text-[0.875rem] text-white/80">{label}</span>
               <span className="text-[1rem] text-white font-semibold">{price}</span>
             </div>
             <a
               href={buyUrl}
-              className="bg-white text-navy px-6 py-3 rounded-full text-[0.75rem] font-semibold tracking-[0.08em] uppercase whitespace-nowrap"
+              className="bg-white text-navy px-6 py-3 rounded-full text-[1rem] font-semibold whitespace-nowrap"
             >
               {cta}
             </a>

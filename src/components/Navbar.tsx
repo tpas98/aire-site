@@ -79,25 +79,25 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
       initial={{ transform: 'translateY(-80px)', opacity: 0 }}
       animate={{ transform: 'translateY(0px)', opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed ${sale ? 'top-9' : 'top-0'} left-0 right-0 z-50 flex items-center justify-between px-4 md:px-16 h-[64px] border-b transition-[background-color,border-color] duration-300 ${clear ? 'bg-transparent border-white/10' : 'bg-white border-sky-deep/20'}`}
+      className={`fixed ${sale ? 'top-9' : 'top-0'} left-0 right-0 z-50 edge max-md:!px-4 flex items-center justify-between h-[64px] md:h-[72px] border-b transition-[background-color,border-color] duration-300 ${clear ? 'bg-transparent border-white/10' : 'bg-white border-sky-deep/20'}`}
     >
       <a href="/">
-        <Image src="/images/logo-240.webp" alt="Aire" width={120} height={40} className="h-7 w-auto transition-[filter] duration-300" style={clear ? { filter: 'brightness(0) invert(1)' } : { mixBlendMode: 'multiply' }} />
+        <Image src="/images/logo-240.webp" alt="Aire" width={120} height={40} className="h-7 md:h-8 w-auto transition-[filter] duration-300" style={clear ? { filter: 'brightness(0) invert(1)' } : { mixBlendMode: 'multiply' }} />
       </a>
       <ul className="hidden md:flex items-center gap-10 list-none">
         {[['Why Aire', '/#why'], ['Ingredients', '/#ingredients'], ['Compare', '/caffeine-free-pouches'], ['FAQ', '/#faq']].map(([item, href]) => (
           <li key={item}>
-            <a href={href} className={`text-[0.78rem] font-medium tracking-[0.08em] uppercase transition-colors duration-200 ${clear ? 'text-white/85 hover:text-white' : 'text-navy-mid hover:text-accent'}`}>{item}</a>
+            <a href={href} className={`text-[1rem] font-medium transition-colors duration-200 ${clear ? 'text-white/90 hover:text-white' : 'text-navy hover:text-deep'}`}>{item}</a>
           </li>
         ))}
         <li>
-          <a href={buyUrl} className={`text-[0.78rem] font-semibold tracking-[0.08em] uppercase px-5 py-2.5 rounded-full transition-colors duration-200 ${clear ? 'bg-white/10 text-white ring-1 ring-white/35 hover:bg-white hover:text-navy' : 'bg-navy text-white hover:bg-accent'}`}>Shop Now</a>
+          <a href={buyUrl} className={`text-[1rem] font-semibold px-6 py-2.5 rounded-full transition-colors duration-200 ${clear ? 'bg-white/10 text-white ring-1 ring-white/35 hover:bg-white hover:text-navy' : 'bg-navy text-white hover:bg-navy-mid'}`}>Shop now</a>
         </li>
       </ul>
 
       <div className="md:hidden flex items-center gap-1">
-        <a href={buyUrl} className={`text-[0.72rem] font-semibold tracking-[0.08em] uppercase px-4 py-2.5 rounded-full transition-colors duration-300 ${clear ? 'bg-white/10 text-white ring-1 ring-white/35' : 'bg-navy text-white'}`}>
-          Shop Now
+        <a href={buyUrl} className={`text-[0.95rem] font-semibold px-5 py-2.5 rounded-full transition-colors duration-300 ${clear ? 'bg-white/10 text-white ring-1 ring-white/35' : 'bg-navy text-white'}`}>
+          Shop now
         </a>
         <button
           ref={buttonRef}

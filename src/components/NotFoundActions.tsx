@@ -10,13 +10,13 @@ export default function NotFoundActions() {
     <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
       <a
         href="/"
-        className="inline-block rounded-full border border-white/30 px-8 py-4 text-center text-[0.8rem] font-medium uppercase tracking-[0.08em] text-white transition-all duration-200 hover:border-white/60"
+        className="inline-block rounded-full border border-white/40 px-8 py-4 text-center text-[1.0625rem] font-medium text-white transition-all duration-200 hover:border-white/60"
       >
         Back to home
       </a>
       <a
         href={buyUrl}
-        className="btn-primary inline-block rounded-full bg-white px-8 py-4 text-center text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-navy"
+        className="btn-primary inline-block rounded-full bg-white px-8 py-4 text-center text-[1.0625rem] font-semibold text-navy"
       >
         {sale ? `Shop Aire · ${SALE_PERCENT}% off` : 'Shop Aire'}
       </a>

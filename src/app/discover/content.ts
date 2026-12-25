@@ -62,7 +62,7 @@ export const aisleStory = {
   answer: 'Aire is built to level you out.',
   alt: 'A graphite, a silver and a navy can tipping over in still water, beside a can of Aire Calm Mint floating level',
   steps: [
-    { key: 'energy', x: 4, swatch: '#3b424d', title: 'Energy pouches wind you up.', sub: 'Many have 100\u2013200\u00a0mg of caffeine a pouch.' },
+    { key: 'energy', x: 4.4, swatch: '#3b424d', title: 'Energy pouches wind you up.', sub: 'Many have 100\u2013200\u00a0mg of caffeine a pouch.' },
     { key: 'nicotine', x: 27.7, swatch: '#aab3bf', title: 'Nicotine pouches wear off fast.', sub: 'About two hours, so the next one comes sooner.' },
     { key: 'sleep', x: 51.4, swatch: '#22375a', title: 'Sleep pouches knock you out.', sub: 'Melatonin. Great at 11\u00a0p.m. Not at 2\u00a0p.m.' },
   ],
@@ -91,50 +91,28 @@ export const spectrum = {
 
 /** Consultant-style "by the numbers". Each stat cites `sources`. */
 export const caseForCalm = {
-  eyebrow: 'The case for calm',
   title: 'Why the middle matters.',
   stats: [
     {
-      n: '01',
       value: 2,
-      prefix: '~',
       unit: 'hrs',
-      label: 'Nicotine’s average half-life.',
+      label: 'Nicotine’s average half-life',
       body: 'It fades fast, which is why one pouch so often turns into the next.',
       src: 1,
-      from: 0,
-      to: 120,
-      countUnit: 'min',
-      sub: '≈ 2 hours',
-      subEnd: '',
     },
     {
-      n: '02',
       value: 5,
-      prefix: '~',
       unit: 'hrs',
-      label: 'Caffeine’s average half-life.',
+      label: 'Caffeine’s average half-life',
       body: 'A 3 p.m. energy pouch is still about half there at 8 p.m.',
       src: 2,
-      from: 0,
-      to: 300,
-      countUnit: 'min',
-      sub: '≈ 5 hours',
-      subEnd: '',
     },
     {
-      n: '03',
       value: 0,
-      prefix: '',
       unit: 'mg',
-      label: 'Nicotine, caffeine or stimulants in Aire.',
+      label: 'Nicotine, caffeine or stimulants in Aire',
       body: 'Nothing to wear off, nothing keeping you up. Just four ingredients for calm focus.†',
       src: 0,
-      from: 200,
-      to: 0,
-      countUnit: 'mg',
-      sub: '200 mg = a strong energy pouch',
-      subEnd: 'Per pouch. Every pouch.',
     },
   ],
 }
@@ -173,7 +151,6 @@ export const dayOfPouches: { title: string; caption: string; lines: DayLine[]; h
 }
 
 export const inside = {
-  images: ['/images/discover/ing-theanine.webp', '/images/discover/ing-rhodiola.webp', '/images/discover/ing-tyrosine.webp', '/images/discover/ing-saffron.webp'],
   titleLine1: 'Four ingredients.',
   titleLine2: 'Zero stimulants.',
   alt: 'An open can of Aire Calm Mint on dark, still water, filled with white pouches, its lid resting behind it',
@@ -188,7 +165,6 @@ export const inside = {
 
 /** Factual category rows. Short values so four columns fit a phone. */
 export const aisle = {
-  eyebrow: 'Side by side',
   title: 'Same format. Different job.',
   cols: ['Nicotine', 'Energy', 'Focus', 'Aire'],
   rows: [
@@ -202,17 +178,16 @@ export const aisle = {
 }
 
 export const howItWorks = {
-  eyebrow: 'How it works',
   title: 'Pop one in. Settle in.',
   steps: [
-    { n: '01', title: 'Pop one in', body: 'Tuck a pouch under your top lip. Nothing to chew, nothing to light, nothing to spit.' },
-    { n: '02', title: 'Give it a few minutes', body: 'A light mint tingle and no buzz. Most people notice a calmer, steadier headspace within about ten minutes.†' },
-    { n: '03', title: 'Keep it in up to an hour', body: 'Then toss it. Most people use 4 to 6 a day, morning or night. No caffeine to keep you up.' },
+    { title: 'Pop one in', body: 'Tuck a pouch under your top lip. Nothing to chew, nothing to light, nothing to spit.' },
+    { title: 'Give it a few minutes', body: 'A light mint tingle and no buzz. Most people notice a calmer, steadier headspace within about ten minutes.†' },
+    { title: 'Keep it in up to an hour', body: 'Then toss it. Most people use 4 to 6 a day, morning or night. No caffeine to keep you up.' },
   ],
 }
 
 export const moments = {
-  eyebrow: 'When people reach for it',
+  title: 'When people reach for it.',
   items: [
     { title: 'Before the big meeting', body: 'Instead of a third coffee.' },
     { title: 'Deep work blocks', body: 'Steady, not wired.†' },
@@ -226,7 +201,6 @@ export const moments = {
  * "Verified" badge. Confirm these are real, consenting customers before paid traffic.
  */
 export const reviews = {
-  eyebrow: 'From people who use it',
   title: 'What level feels like.',
   items: [
     { text: 'I keep a can in my desk and use one before big meetings instead of reaching for caffeine. It takes the edge off without killing my energy.', author: 'Vivek', tag: 'Entrepreneur' },
@@ -249,13 +223,12 @@ export const faqs = [
 ]
 
 export const offer = {
-  stamp: 'NO NICOTINE · NO CAFFEINE',
+  stamp: 'No nicotine. No caffeine.',
   title: 'Find your balance.',
   sub: `Calm Mint, 4 cans. ${SALE_PERCENT}% off for Black Friday with code ${SALE_CODE}, applied automatically.`,
   subRegular: 'Calm Mint, 4 cans, 15 pouches to a can.',
   cta: 'Try Aire',
   ctaAria: `Try Aire, ${SALE_PERCENT}% off with code ${SALE_CODE}`,
-  closer: 'Save this for your next 3 p.m. Send it to the friend who needs it.',
 }
 
 /** Category facts behind the numbers. Kept generic: no brand names on the page. */

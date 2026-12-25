@@ -18,6 +18,23 @@
 }
 
 @layer components {
+  /* One left and right edge for every section, the navbar and the footer */
+  .edge { padding-inline: 1.5rem; }
+  @media (min-width: 768px) { .edge { padding-inline: max(2.5rem, 4.4vw); } }
+  /* Section headline and reading text, one size each across the site */
+  .h-section { @apply font-serif text-balance; font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1.04; letter-spacing: -0.022em; }
+  .body-lg { font-size: 1.0625rem; line-height: 1.55; }
+  @media (min-width: 768px) {
+    .h-section { font-size: clamp(2.8rem, 4.7vw, 6rem); }
+    .body-lg { font-size: clamp(1.0625rem, 1.3vw, 1.55rem); }
+  }
+  .link { @apply text-deep underline underline-offset-4 transition-colors duration-200 hover:text-navy; text-decoration-color: rgba(44,111,143,0.45); }
+  .btn { @apply inline-block whitespace-nowrap rounded-full px-9 py-4 text-[1.0625rem] font-semibold leading-none transition-colors duration-200; }
+  .doc { @apply text-navy-mid; max-width: 46em; font-size: 1.125rem; line-height: 1.65; }
+  .doc h2 { @apply font-serif text-navy; font-size: clamp(1.6rem, 2vw, 2.4rem); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+  .doc section + section { @apply border-t border-navy/15; padding-top: 2rem; }
+  .doc a:not([class]) { @apply text-deep underline underline-offset-4; text-decoration-color: rgba(44,111,143,0.45); }
+  .doc a:not([class]):hover { @apply text-navy; }
   .btn-primary {
     @apply transition-all duration-[250ms];
     box-shadow: 0 8px 28px rgba(26,46,74,0.22);

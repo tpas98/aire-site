@@ -1,5 +1,5 @@
 'use client'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion, useScroll } from 'framer-motion'
 import { useBuyUrl, useSaleActive } from '@/lib/useSale'
 import { hero } from '../content'
@@ -25,7 +25,10 @@ const CSS =
  * only the picture drifts.
  */
 export default function Hero() {
-  const reduce = !!useReducedMotion()
+  // Applied after hydration so the first client render matches the server's.
+  const prefersReduced = !!useReducedMotion()
+  const [reduce, setReduce] = useState(false)
+  useEffect(() => setReduce(prefersReduced), [prefersReduced])
   const sale = useSaleActive()
   const buyUrl = useBuyUrl()
   const ref = useRef<HTMLElement>(null)
@@ -58,18 +61,18 @@ export default function Hero() {
 
       <div
         style={reduce ? undefined : { animationName: 'hero-text' }}
-        className={`${reduce ? '' : 'sa '}relative z-10 mx-auto flex min-h-[100svh] max-w-[1280px] flex-col justify-between px-6 pb-10 pt-[112px] md:px-16 wide:justify-center wide:pb-32`}
+        className={`${reduce ? '' : 'sa '}relative z-10 edge flex min-h-[100svh] flex-col justify-between pb-10 pt-[112px] wide:justify-center wide:pb-32`}
       >
-        <div className="max-w-[620px]">
-          <h1 className="font-serif text-[clamp(2.9rem,12vw,6.6rem)] leading-[1] tracking-[-0.026em] [@media(max-height:720px)_and_(max-width:767px)]:text-[2.6rem]">
+        <div className="max-w-[720px]">
+          <h1 className="font-serif text-[clamp(2.9rem,12vw,6.6rem)] wide:text-[clamp(4rem,7.6vw,9.4rem)] leading-[1] tracking-[-0.026em] [@media(max-height:720px)_and_(max-width:767px)]:text-[2.6rem]">
             {hero.titleLine1}
             <br />
             <span className="text-sky-light">{hero.titleLine2}</span>
           </h1>
-          <p className="mt-4 max-w-[460px] text-[1rem] leading-[1.55] text-white/90 md:mt-7 md:text-[1.18rem]">
+          <p className="mt-4 max-w-[27em] text-[1.0625rem] leading-[1.55] text-white/90 md:mt-7 md:text-[clamp(1.18rem,1.4vw,1.7rem)]">
             <Dag>{hero.sub}</Dag>
           </p>
-          <p className="mt-3 text-[1rem] font-medium leading-[1.55] text-white max-[374px]:text-[0.92rem] md:mt-4 md:text-[1.18rem]">{hero.without}</p>
+          <p className="mt-3 text-[1rem] font-medium leading-[1.55] text-white max-[374px]:text-[0.92rem] md:mt-4 md:text-[clamp(1.18rem,1.4vw,1.7rem)]">{hero.without}</p>
         </div>
 
         <div className="wide:mt-8">
@@ -77,19 +80,19 @@ export default function Hero() {
             <a
               href={buyUrl}
               aria-label={sale ? hero.ctaPrimarySaleAria : undefined}
-              className="inline-block whitespace-nowrap rounded-full bg-white px-9 py-4 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-navy transition-colors duration-200 hover:bg-sky-light"
+              className="btn bg-white text-navy hover:bg-sky-light"
             >
               {sale ? hero.ctaPrimarySale : hero.ctaPrimary}
             </a>
-            <a href="#why" className="hidden min-h-[44px] items-center whitespace-nowrap px-1 text-[1rem] font-medium text-white underline decoration-white/35 underline-offset-[6px] transition-colors hover:decoration-white md:flex">
+            <a href="#why" className="hidden min-h-[44px] items-center whitespace-nowrap px-1 text-[1.0625rem] font-medium text-white underline decoration-white/35 underline-offset-[6px] transition-colors hover:decoration-white md:flex">
               {hero.ctaSecondary}
             </a>
           </div>
-          <p className="mt-3.5 text-[0.82rem] text-white/75 wide:hidden">{hero.factLine}</p>
+          <p className="mt-3.5 text-[0.95rem] text-white/85 wide:hidden">{hero.factLine}</p>
         </div>
 
         {/* Desktop: plain product facts along the bottom */}
-        <ul className="absolute inset-x-16 bottom-9 hidden gap-x-12 text-[0.95rem] text-white/80 wide:flex">
+        <ul className="edge absolute inset-x-0 bottom-9 hidden gap-x-12 text-[1rem] text-white/85 wide:flex">
           {hero.facts.map((f) => (
             <li key={f}>{f}</li>
           ))}

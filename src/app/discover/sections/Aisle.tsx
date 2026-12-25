@@ -1,78 +1,43 @@
-'use client'
-
-import { motion, useReducedMotion } from 'framer-motion'
-import Dag, { Eyebrow } from './Dag'
+import Dag from './Dag'
 import { aisle } from '../content'
 
+/**
+ * Category comparison. One real table: on phones each row's label sits above
+ * its four values so the columns stay readable; from tablet up it gets its own column.
+ */
 export default function Aisle() {
-  const reduce = useReducedMotion()
-  const rowAnim = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, transform: 'translateY(16px)' },
-          whileInView: { opacity: 1, transform: 'translateY(0px)' },
-          viewport: { once: true, margin: '-8% 0px' },
-          transition: { duration: 0.55, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] as const },
-        }
-
+  const last = aisle.cols.length - 1
+  const cols = 'grid grid-cols-4 md:grid-cols-[1.25fr_1fr_1.15fr_1.1fr_1.2fr]'
   return (
-    <section className="bg-off-white py-24 md:py-36">
-      <div className="mx-auto max-w-[860px] px-6">
-        <Eyebrow>{aisle.eyebrow}</Eyebrow>
-        <h2 className="mb-12 font-serif text-[clamp(2.2rem,7vw,4.2rem)] leading-[1.05] tracking-[-0.02em] text-navy md:mb-16">
-          {aisle.title}
-        </h2>
+    <section aria-labelledby="aisle-title" className="edge bg-[#edf4f9] py-16 md:py-[5vw]">
+      <h2 id="aisle-title" className="h-section text-navy">{aisle.title}</h2>
 
-        <div className="relative">
-          {/* continuous highlighted Aire column */}
-          <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/4 rounded-2xl bg-navy shadow-[0_24px_60px_rgba(26,46,74,0.25)]" />
-
-          <div className="relative grid grid-cols-4 pb-3 pt-4">
-            {aisle.cols.map((c, i) => {
-              const isAire = i === aisle.cols.length - 1
-              return (
-                <div key={c} className={`px-1 text-center ${isAire ? 'text-white' : 'text-navy'}`}>
-                  <div className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] md:text-xs md:tracking-[0.18em]">{c}</div>
-                  <div className={`text-[0.58rem] uppercase tracking-[0.1em] ${isAire ? 'text-sky-deep' : 'text-navy-mid'}`}>
-                    {isAire ? '\u00a0' : 'pouches'}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-
-          {aisle.rows.map((r, ri) => (
-            <motion.div key={r.label} {...rowAnim(ri)} className="relative pb-4 pt-3">
-              <div className="mb-2 border-t border-navy/10 pt-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-navy-mid">
-                <span className="inline-block max-w-[75%]">{r.label}</span>
-              </div>
-              <div className="grid grid-cols-4">
-                {r.vals.map((v, vi) => {
-                  const isAire = vi === r.vals.length - 1
-                  return (
-                    <div
-                      key={vi}
-                      className={`px-1 text-center text-[0.8rem] leading-snug md:text-base ${
-                        isAire ? 'font-medium text-white' : 'text-navy-mid'
-                      }`}
-                    >
-                      <Dag>{v}</Dag>
-                    </div>
-                  )
-                })}
-              </div>
-            </motion.div>
+      <div role="table" aria-labelledby="aisle-title" className="relative mt-8 md:mt-[2.8vw]">
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/4 rounded-[18px] bg-navy md:w-[calc(100%*1.2/5.7)] md:rounded-[24px]" />
+        <div role="row" className={`relative ${cols} items-end pb-4 pt-5 md:pb-[1.3vw] md:pt-[1.8vw]`}>
+          <span role="columnheader" className="hidden md:block"><span className="sr-only">Compared on</span></span>
+          {aisle.cols.map((c, i) => (
+            <span key={c} role="columnheader" className={`px-1 text-center font-serif text-[1.15rem] leading-tight md:px-5 md:text-left md:text-[clamp(1.5rem,2.1vw,2.7rem)] ${i === last ? 'text-white' : 'text-navy'}`}>{c}</span>
           ))}
         </div>
+        {aisle.rows.map((r) => (
+          <div key={r.label} role="row" className={`relative ${cols} items-center gap-y-1.5 pb-4 pt-3 md:gap-y-0 md:py-[1.3vw]`}>
+            <span aria-hidden="true" className="absolute left-0 right-1/4 top-0 h-px bg-navy/15 md:right-[calc(100%*1.2/5.7)]" />
+            <span aria-hidden="true" className="absolute right-0 top-0 h-px w-1/4 bg-white/15 md:w-[calc(100%*1.2/5.7)]" />
+            <span role="rowheader" className="col-span-3 text-[0.95rem] font-semibold text-navy md:col-span-1 md:text-[clamp(1.05rem,1.3vw,1.6rem)]">{r.label}</span>
+            <span aria-hidden="true" className="md:hidden" />
+            {r.vals.map((v, i) => (
+              <span key={i} role="cell" className={`px-1 text-center text-[0.95rem] leading-snug md:px-5 md:text-left md:text-[clamp(1.05rem,1.3vw,1.6rem)] ${i === last ? 'font-semibold text-white' : 'text-navy-mid'}`}>
+                <Dag>{v}</Dag>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
 
-        <p className="mt-8 text-xs leading-relaxed text-navy-mid">{aisle.footnote}</p>
-        <a
-          href="/caffeine-free-pouches"
-          className="mt-6 inline-flex min-h-[44px] items-center font-medium text-navy underline decoration-accent underline-offset-4 transition-colors duration-200 hover:text-accent"
-        >
-          See every kind of caffeine-free pouch compared
-        </a>
+      <div className="mt-6 flex flex-col gap-x-10 gap-y-3 md:mt-[1.8vw] md:flex-row md:items-baseline md:justify-between">
+        <a href="/caffeine-free-pouches" className="link body-lg font-medium">See every kind of caffeine-free pouch compared</a>
+        <p className="text-[0.95rem] text-navy-mid">{aisle.footnote}</p>
       </div>
     </section>
   )

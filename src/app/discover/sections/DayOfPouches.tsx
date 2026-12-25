@@ -61,16 +61,16 @@ const LINE = Object.fromEntries(
 
 const at = (h: number) => `${((h - START) / HOURS) * 100}%`
 
-const EDGE = 'md:pl-[max(4rem,calc((100vw-1180px)/2))]'
-const LANE = 'md:grid md:grid-cols-[250px_minmax(0,1fr)] md:gap-x-10'
+const EDGE = 'md:pl-[max(2.5rem,4.4vw)]'
+const LANE = 'md:grid md:grid-cols-[clamp(230px,21vw,400px)_minmax(0,1fr)] md:gap-x-10'
 /** Where the horizon sits in night-water.webp, from its top edge. */
 const HORIZON = '28.2%'
 
 function Name({ line }: { line: (typeof dayOfPouches.lines)[number] }) {
   return (
     <>
-      <h3 className="font-serif text-[1.6rem] leading-tight tracking-[-0.01em] md:text-[2.1rem]" style={{ color: line.key === 'aire' ? '#c8e6f5' : COLOR[line.key] }}>{line.name}</h3>
-      <p className="mt-0.5 text-[1rem] leading-[1.5] text-white/85"><Dag>{line.body}</Dag></p>
+      <h3 className="font-serif text-[1.7rem] leading-tight tracking-[-0.01em] md:text-[clamp(2rem,2.6vw,3.3rem)]" style={{ color: line.key === 'aire' ? '#c8e6f5' : COLOR[line.key] }}>{line.name}</h3>
+      <p className="body-lg mt-0.5 text-white/90"><Dag>{line.body}</Dag></p>
     </>
   )
 }
@@ -92,12 +92,12 @@ export default function DayOfPouches() {
   const level = dayOfPouches.lines.find((l) => l.key === 'aire')!
 
   return (
-    <section id="day" aria-labelledby="day-title" className="relative overflow-hidden bg-ink pt-24 text-white md:pt-32">
-      <h2 id="day-title" className={`px-6 font-serif text-[clamp(2.6rem,11vw,3.4rem)] leading-[1.02] tracking-[-0.022em] md:text-[clamp(2.8rem,5.2vw,5.4rem)] ${EDGE}`}>
+    <section id="day" aria-labelledby="day-title" className="relative overflow-hidden bg-ink pt-16 text-white md:pt-[5vw]">
+      <h2 id="day-title" className={`px-6 font-serif text-[clamp(2.6rem,11vw,3.4rem)] leading-[1.02] tracking-[-0.022em] md:text-[clamp(2.8rem,4.7vw,6rem)] ${EDGE}`}>
         {dayOfPouches.title}
       </h2>
 
-      <div ref={ref} className={`relative z-10 mt-12 md:mt-14 ${EDGE}`}>
+      <div ref={ref} className={`relative z-10 mt-10 md:mt-[2vw] ${EDGE}`}>
         {moving.map((l) => (
           <div key={l.key} className={`mb-10 md:mb-0 md:items-center ${LANE}`}>
             <div className="px-6 md:px-0"><Name line={l} /></div>
@@ -114,7 +114,7 @@ export default function DayOfPouches() {
                   {l.notes.map((note) => (
                     <span
                       key={note.text}
-                      className={`absolute whitespace-nowrap text-[0.82rem] leading-none text-white/75 md:text-[0.9rem] ${note.end ? '-translate-x-full' : '-translate-x-1/2'}`}
+                      className={`absolute whitespace-nowrap text-[0.9rem] leading-none text-white/85 md:text-[clamp(1rem,1.15vw,1.4rem)] ${note.end ? '-translate-x-full' : '-translate-x-1/2'}`}
                       style={{ left: at(note.hour), top: `calc(${FN[l.key](note.clear ?? note.hour) * 100}% + ${note.below ? 12 : -24}px)` }}
                     >
                       {note.text}
@@ -150,7 +150,7 @@ export default function DayOfPouches() {
           <div className="h-[2px] w-full -translate-y-1/2 bg-[linear-gradient(90deg,#7ec2df_0%,#c8e6f5_70%,#7ec2df_100%)] shadow-[0_0_14px_1px_rgba(126,194,223,0.7)]" style={draw} />
           <div className={`mt-3 ${EDGE}`}>
             <div className={LANE}>
-              <div className="relative h-5 text-[0.82rem] text-white md:col-start-2 md:text-[0.9rem]">
+              <div className="relative h-5 text-[0.9rem] text-white md:col-start-2 md:text-[clamp(1rem,1.15vw,1.4rem)]">
                 {dayOfPouches.hours.map((h) => (
                   <span key={h.at} className={`absolute whitespace-nowrap ${h.at === START ? 'left-6 md:left-0' : '-translate-x-1/2'}`} style={h.at === START ? undefined : { left: at(h.at) }}>
                     {h.label}
@@ -161,7 +161,7 @@ export default function DayOfPouches() {
           </div>
         </div>
         </div>
-      <p className={`relative px-6 pb-16 pt-5 text-[0.82rem] text-white/60 md:absolute md:bottom-12 md:left-0 md:p-0 ${EDGE}`}>{dayOfPouches.caption}</p>
+      <p className={`relative px-6 pb-12 pt-5 text-[0.95rem] text-white/75 md:absolute md:bottom-12 md:left-0 md:p-0 ${EDGE}`}>{dayOfPouches.caption}</p>
     </section>
   )
 }

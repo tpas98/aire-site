@@ -98,21 +98,21 @@ export function CTA() {
 export function Footer() {
   const buyUrl = useBuyUrl()
   return (
-    <footer className="bg-navy border-t border-white/10 px-6 md:px-16 pt-16 pb-10">
+    <footer className="bg-navy border-t border-white/10 edge pt-12 md:pt-16 pb-10">
       <div className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 md:gap-12 mb-12">
         <div className="col-span-2 md:col-span-1">
-          <Image src="/images/logo-240.webp" alt="Aire" width={100} height={36} className="h-7 w-auto mb-4"
+          <Image src="/images/logo-240.webp" alt="Aire" width={100} height={36} className="h-8 w-auto mb-4"
             style={{ filter: 'brightness(0) invert(1)' }} />
-          <p className="text-[0.82rem] text-white/50 leading-[1.75] mb-5">The lifestyle pouch promoting peak enjoyment from every pursuit.<br />No nicotine. No caffeine. Pure balance.</p>
+          <p className="max-w-[26em] text-[1rem] text-white/80 leading-[1.6] mb-5">A calm mint pouch. No nicotine. No caffeine. Pure balance.</p>
           <div className="flex gap-3">
             <a
               href="https://www.instagram.com/airepouches"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Aire on Instagram"
-              className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/40 hover:border-sky-deep hover:text-sky-deep transition-all duration-200"
+              className="w-11 h-11 rounded-full border border-white/35 flex items-center justify-center text-white/85 hover:border-sky-deep hover:text-sky-deep transition-all duration-200"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
@@ -122,18 +122,18 @@ export function Footer() {
         </div>
         {Object.entries(footerLinks(buyUrl)).map(([heading, links]) => (
           <div key={heading}>
-            <h3 className="text-[0.64rem] font-semibold tracking-[0.15em] uppercase text-white/60 mb-4">{heading}</h3>
+            <h3 className="text-[1rem] font-semibold text-white mb-3">{heading}</h3>
             <ul className="space-y-2.5">
               {links.map(({ label, href }) => (
-                <li key={label}><a href={href} className="text-[0.81rem] text-white/50 hover:text-sky-deep transition-colors duration-200">{label}</a></li>
+                <li key={label}><a href={href} className="inline-block py-0.5 text-[1rem] text-white/80 hover:text-sky-deep transition-colors duration-200">{label}</a></li>
               ))}
             </ul>
           </div>
         ))}
       </div>
       <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between gap-4">
-        <span className="text-[0.71rem] text-white/60">© 2026 Aire. All rights reserved.</span>
-        <span className="text-[0.62rem] text-white/60 max-w-[540px] leading-relaxed">† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</span>
+        <span className="text-[0.95rem] text-white/75">© 2026 Aire. All rights reserved.</span>
+        <span className="text-[0.95rem] text-white/75 max-w-[44em] leading-relaxed">† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</span>
       </div>
     </footer>
   )

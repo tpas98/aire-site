@@ -1,5 +1,5 @@
+import DocPage from '@/components/DocPage'
 import Link from "next/link"
-import Image from "next/image"
 
 const evidence = [
   {
@@ -60,21 +60,13 @@ export const metadata = {
 
 export default function SciencePage() {
   return (
-    <div className="min-h-screen bg-white text-navy-mid font-sans text-[0.97rem] leading-relaxed">
+    <DocPage
+      title={<>The science behind Aire</>}
+      sub={<>What the research shows — and what it doesn&apos;t.</>}
+      note={<>† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</>}
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-
-      <header className="flex items-center justify-between px-6 md:px-16 py-6 border-b border-navy/10">
-        <Link href="/">
-          <Image src="/images/logo-240.webp" alt="Aire" width={90} height={36} style={{ mixBlendMode: 'multiply' }} />
-        </Link>
-        <Link href="/" className="text-sm text-accent hover:underline">← Back to Home</Link>
-      </header>
-
-      <div className="max-w-3xl mx-auto px-6 md:px-16 py-16">
-        <h1 className="font-serif text-[2.4rem] text-navy mb-2">The science behind Aire</h1>
-        <p className="text-muted mb-12">What the research shows — and what it doesn&apos;t.</p>
-
-        <div className="space-y-10">
+      <div className="space-y-8">
           <section>
             <p>
               Aire contains four active ingredients. Below is what the published human research actually shows
@@ -84,15 +76,15 @@ export default function SciencePage() {
 
           {evidence.map((e) => (
             <section key={e.name}>
-              <h2 className="font-serif text-[1.4rem] text-navy mb-3">{e.name}</h2>
+              <h2>{e.name}</h2>
               <p className="mb-3">{e.claim}†</p>
-              <p className="text-[0.8rem] text-muted">
+              <p className="text-[1rem] leading-[1.55] text-navy-mid">
                 {e.cite}{' '}
                 <a
                   href={`https://pubmed.ncbi.nlm.nih.gov/${e.pmid}/`}
                   target="_blank"
                   rel="nofollow noopener noreferrer"
-                  className="text-accent hover:underline"
+                 
                 >
                   PMID {e.pmid}
                 </a>
@@ -101,7 +93,7 @@ export default function SciencePage() {
           ))}
 
           <section className="bg-off-white rounded-xl p-6 md:p-8">
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">What this evidence does and does not show</h2>
+            <h2>What this evidence does and does not show</h2>
             <p className="mb-4">
               We would rather state the limits plainly than let the citations imply more than they support.
             </p>
@@ -127,7 +119,7 @@ export default function SciencePage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">Before you use Aire</h2>
+            <h2>Before you use Aire</h2>
             <p>
               Consult your healthcare provider before use if you are pregnant, nursing, taking medication, or
               managing a medical condition — particularly SSRIs, anti-anxiety medication, or blood thinners.
@@ -135,23 +127,13 @@ export default function SciencePage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">See what&apos;s in a pouch</h2>
+            <h2>See what&apos;s in a pouch</h2>
             <p>
               All four actives and the 185 mg blend total are on the{' '}
-              <Link href="/ingredients" className="text-accent hover:underline">ingredients page</Link>.
+              <Link href="/ingredients">ingredients page</Link>.
             </p>
           </section>
-        </div>
-
-        <p className="mt-12 text-[0.72rem] text-muted leading-relaxed">
-          † These statements have not been evaluated by the Food and Drug Administration. This product is not
-          intended to diagnose, treat, cure, or prevent any disease.
-        </p>
       </div>
-
-      <footer className="border-t border-navy/10 px-6 md:px-16 py-8 text-center">
-        <p className="text-[0.72rem] text-muted">© 2026 Aire. All rights reserved. · <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link> · <Link href="/terms" className="hover:text-accent transition-colors">Terms of Service</Link></p>
-      </footer>
-    </div>
+    </DocPage>
   )
 }

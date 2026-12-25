@@ -1,5 +1,5 @@
+import DocPage from '@/components/DocPage'
 import Link from "next/link"
-import Image from "next/image"
 
 // No per-active milligrams: the can label declares only the 185 mg AireComplex
 // Blend. Publish an individual amount only once it is on the label.
@@ -66,21 +66,13 @@ export const metadata = {
 
 export default function IngredientsPage() {
   return (
-    <div className="min-h-screen bg-white text-navy-mid font-sans text-[0.97rem] leading-relaxed">
+    <DocPage
+      title={<>What&apos;s in an Aire pouch</>}
+      sub={<>Four actives in one 185 mg blend. No nicotine, no caffeine.</>}
+      note={<>† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Aire is a dietary supplement, not a nicotine replacement therapy or cessation product.</>}
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-
-      <header className="flex items-center justify-between px-6 md:px-16 py-6 border-b border-navy/10">
-        <Link href="/">
-          <Image src="/images/logo-240.webp" alt="Aire" width={90} height={36} style={{ mixBlendMode: 'multiply' }} />
-        </Link>
-        <Link href="/" className="text-sm text-accent hover:underline">← Back to Home</Link>
-      </header>
-
-      <div className="max-w-3xl mx-auto px-6 md:px-16 py-16">
-        <h1 className="font-serif text-[2.4rem] text-navy mb-2">What&apos;s in an Aire pouch</h1>
-        <p className="text-muted mb-12">Four actives in one 185 mg blend. No nicotine, no caffeine.</p>
-
-        <div className="space-y-10">
+      <div className="space-y-8">
           <section>
             <p className="mb-4">
               Each Aire pouch contains the AireComplex Blend: 185 mg of four active ingredients,
@@ -90,14 +82,14 @@ export default function IngredientsPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-5">The four actives</h2>
+            <h2>The four actives</h2>
             <div className="space-y-7">
               {actives.map((a) => (
                 <div key={a.name} className="border-l-2 border-sky-deep/50 pl-5">
-                  <h3 className="text-navy font-semibold text-[1.05rem]">
+                  <h3 className="text-navy font-semibold text-[1.25rem]">
                     {a.name}
                   </h3>
-                  <p className="text-[0.8rem] text-muted mt-0.5">{a.kind} · {a.source}</p>
+                  <p className="text-[1rem] leading-[1.55] text-navy-mid mt-0.5">{a.kind} · {a.source}</p>
                   <p className="mt-2">{a.detail}†</p>
                 </div>
               ))}
@@ -105,14 +97,14 @@ export default function IngredientsPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">Other ingredients</h2>
+            <h2>Other ingredients</h2>
             <ul className="list-disc pl-5 space-y-1">
               {other.map((o) => <li key={o}>{o}</li>)}
             </ul>
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">What Aire does not contain</h2>
+            <h2>What Aire does not contain</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>No nicotine</li>
               <li>No caffeine</li>
@@ -122,7 +114,7 @@ export default function IngredientsPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">A note on terminology</h2>
+            <h2>A note on terminology</h2>
             <p>
               Only Rhodiola Rosea is an adaptogen. L-Theanine and L-Tyrosine are amino acids, and saffron is a
               botanical extract. We mention this because the word &ldquo;adaptogen&rdquo; gets applied loosely
@@ -131,7 +123,7 @@ export default function IngredientsPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">Format and how to use</h2>
+            <h2>Format and how to use</h2>
             <p className="mb-4">
               15 pouches per can, 4 cans per pack — 60 pouches total. Flavor: Calm Mint.
             </p>
@@ -143,24 +135,13 @@ export default function IngredientsPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-[1.4rem] text-navy mb-3">The research behind each ingredient</h2>
+            <h2>The research behind each ingredient</h2>
             <p>
               Every claim above traces to published human research. We list the studies — and what they do
-              <em> not</em> establish — on <Link href="/science" className="text-accent hover:underline">the science page</Link>.
+              <em> not</em> establish — on <Link href="/science">the science page</Link>.
             </p>
           </section>
-        </div>
-
-        <p className="mt-12 text-[0.72rem] text-muted leading-relaxed">
-          † These statements have not been evaluated by the Food and Drug Administration. This product is not
-          intended to diagnose, treat, cure, or prevent any disease. Aire is a dietary supplement, not a
-          nicotine replacement therapy or cessation product.
-        </p>
       </div>
-
-      <footer className="border-t border-navy/10 px-6 md:px-16 py-8 text-center">
-        <p className="text-[0.72rem] text-muted">© 2026 Aire. All rights reserved. · <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link> · <Link href="/terms" className="hover:text-accent transition-colors">Terms of Service</Link></p>
-      </footer>
-    </div>
+    </DocPage>
   )
 }

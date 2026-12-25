@@ -15,12 +15,11 @@ import PouchAisle from './discover/sections/PouchAisle'
 import CaseForCalm from './discover/sections/CaseForCalm'
 import DayOfPouches from './discover/sections/DayOfPouches'
 import Inside from './discover/sections/Inside'
-import ProductFilm from './discover/sections/ProductFilm'
 import Aisle from './discover/sections/Aisle'
 import HowItWorks from './discover/sections/HowItWorks'
 import Moments from './discover/sections/Moments'
 import Reviews from './discover/sections/Reviews'
-import DiscoverFAQ from './discover/sections/DiscoverFAQ'
+import Faq from './discover/sections/Faq'
 import Offer from './discover/sections/Offer'
 
 const strip = (s: string) => s.replace(/†/g, '')
@@ -129,12 +128,11 @@ export default function Home() {
         <CaseForCalm />
         <DayOfPouches />
         <Inside />
-        <ProductFilm />
         <Aisle />
         <HowItWorks />
         <Moments />
         <Reviews />
-        <DiscoverFAQ />
+        <Faq title="Fair questions." items={faqs} />
         <Offer />
       </main>
       <Footer />
