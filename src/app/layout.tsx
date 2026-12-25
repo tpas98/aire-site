@@ -64,8 +64,8 @@ const organizationSchema = {
   description: 'Nicotine-free, caffeine-free wellness oral pouches with L-Theanine, Rhodiola Rosea, Saffron, and L-Tyrosine for calm, clarity, and balance.',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'New York',
-    addressRegion: 'NY',
+    addressLocality: 'Northville',
+    addressRegion: 'MI',
     addressCountry: 'US',
   },
   contactPoint: {

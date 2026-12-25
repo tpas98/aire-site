@@ -16,8 +16,8 @@ const schema = {
     email: 'hello@airepouches.com',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'New York',
-      addressRegion: 'NY',
+      addressLocality: 'Northville',
+      addressRegion: 'MI',
       addressCountry: 'US',
     },
   },
@@ -26,7 +26,7 @@ const schema = {
 export const metadata = {
   title: "About Aire | Nicotine-Free Wellness Pouches by Drifts LLC",
   description:
-    "Aire is a nicotine-free, caffeine-free wellness pouch made by Drifts LLC in New York. Why we built it, what we believe, and what we won't do.",
+    "Aire is a nicotine-free, caffeine-free wellness pouch made by Drifts LLC in Northville, Michigan. Why we built it, what we believe, and what we won't do.",
   alternates: { canonical: 'https://airepouches.com/about' },
   openGraph: {
     title: "About Aire",
@@ -47,7 +47,7 @@ export default function AboutPage() {
           <section>
             <p>
               Aire makes nicotine-free, caffeine-free wellness pouches. The company is Drifts LLC, based in
-              New York, NY. We sell direct at airepouches.com and ship within the United States.
+              Northville, MI. We sell direct at airepouches.com and ship within the United States.
             </p>
           </section>
 
@@ -101,7 +101,7 @@ export default function AboutPage() {
             <h2>Contact</h2>
             <p>
               Email <a href="mailto:hello@airepouches.com">hello@airepouches.com</a>.
-              We reply to most messages within one business day. Aire is made by Drifts LLC, New York, NY,
+              We reply to most messages within one business day. Aire is made by Drifts LLC, Northville, MI,
               United States.
             </p>
           </section>

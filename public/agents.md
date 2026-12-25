@@ -1,7 +1,7 @@
 # Agent Instructions - Aire
 
 Aire makes nicotine-free, caffeine-free wellness pouches. Legal entity: Drifts LLC,
-New York, NY, United States. Contact: hello@airepouches.com
+Northville, MI, United States. Contact: hello@airepouches.com
 
 ## Product
 
