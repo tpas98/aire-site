@@ -26,11 +26,11 @@ export default function Inside() {
 
       <div className="relative -mt-2 [mask-image:linear-gradient(180deg,transparent,#000_10%,#000_82%,transparent)] md:-mt-10 lg:absolute lg:inset-0 lg:mt-0 lg:[mask-image:linear-gradient(180deg,transparent,#000_9%,#000_84%,transparent)]">
         <picture>
-          <source media="(max-width: 1023px)" srcSet="/images/discover/open-water-tall-2.webp" width={1200} height={1445} />
+          <source media="(max-width: 1023px)" srcSet="/images/discover/open-water-tall-3.webp" width={1200} height={1445} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             ref={img}
-            src="/images/discover/open-water-wide-2.webp"
+            src="/images/discover/open-water-wide-3.webp"
             alt={inside.alt}
             width={2400}
             height={1520}

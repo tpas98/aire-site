@@ -43,14 +43,14 @@ export const heroTall: WaterScene = {
 }
 /** The open can */
 export const insideWide: WaterScene = {
-  mask: `${DIR}open-water-wide-2-cans.webp`,
+  mask: `${DIR}open-water-wide-3-cans.webp`,
   camera: { el: 32, d: 22.5, ty: 2.3, tz: 1, lens: 40, shift: 0, fit: 'w' },
   cans: [[4.2, 0, 1]],
   swell: 0.12,
   glint: 0.1,
 }
 export const insideTall: WaterScene = {
-  mask: `${DIR}open-water-tall-2-cans.webp`,
+  mask: `${DIR}open-water-tall-3-cans.webp`,
   camera: { el: 33, d: 27, ty: 2, tz: 1, lens: 72, shift: 0, fit: 'h' },
   cans: [[0, 0, 1]],
   swell: 0.12,

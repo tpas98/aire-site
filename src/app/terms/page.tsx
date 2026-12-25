@@ -144,7 +144,7 @@ export default function TermsOfService() {
             <ul className="list-disc pl-6 mt-3 space-y-2">
               <li>Email: <a href="mailto:hello@airepouches.com">hello@airepouches.com</a></li>
               {/* TODO: Add physical mailing address before launch, required for CAN-SPAM compliance */}
-              <li>Company: Drifts LLC, New York, NY, United States</li>
+              <li>Company: Drifts LLC</li>
             </ul>
           </section>
       </div>

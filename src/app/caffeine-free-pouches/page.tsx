@@ -88,7 +88,7 @@ export default function CaffeineFreePouchesPage() {
             <p className="mt-5 text-[1rem] text-white/75">{intro.disclosure}</p>
           </div>
           <Image
-            src="/images/discover/open-water-tall-2.webp"
+            src="/images/discover/open-water-tall-3.webp"
             alt="An open can of Aire Calm Mint on dark, still water, filled with white pouches"
             width={1200}
             height={1445}
