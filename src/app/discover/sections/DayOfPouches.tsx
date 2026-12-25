@@ -128,7 +128,7 @@ export default function DayOfPouches() {
       <div className="relative -mt-6 h-[460px] md:-mt-[2vw] lg:-mt-[7vw] md:aspect-[2400/1120] md:h-auto">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/discover/night-water.webp"
+          src="/images/discover/night-water-2.webp"
           alt="A can of Aire Calm Mint floating level on still water at night"
           width={2400}
           height={1120}

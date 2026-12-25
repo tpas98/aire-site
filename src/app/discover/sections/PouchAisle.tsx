@@ -37,10 +37,10 @@ export default function PouchAisle() {
         className="-mt-10 md:absolute md:inset-x-0 md:top-[7vw] md:mt-0"
       >
         <picture>
-          <source media="(max-width: 767px)" srcSet="/images/discover/level-water-tall.webp" width={1200} height={1600} />
+          <source media="(max-width: 767px)" srcSet="/images/discover/level-water-tall-2.webp" width={1200} height={1600} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/discover/level-water-wide.webp"
+            src="/images/discover/level-water-wide-2.webp"
             alt={alt}
             width={2400}
             height={1350}
