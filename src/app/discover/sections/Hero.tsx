@@ -4,7 +4,9 @@ import { useReducedMotion, useScroll } from 'framer-motion'
 import { useBuyUrl, useSaleActive } from '@/lib/useSale'
 import { hero } from '../content'
 import { Keyframes, timeline, useScrub } from '../scrollAnim'
-import Dag, { Eyebrow, GradientText } from './Dag'
+import Dag from './Dag'
+import WaterRipple from './WaterRipple'
+import { heroTall, heroWide } from './waterScenes'
 
 // Scroll-away parallax, on the compositor (see scrollAnim.tsx). The intro
 // zoom is a plain CSS animation so it stays smooth while the page hydrates.
@@ -15,17 +17,19 @@ const CSS =
   '.hero-in{animation:hero-in 2.2s cubic-bezier(.16,1,.3,1) both}'
 
 /**
- * Full-bleed cinematic hero: the real can (AI scene, label checked and the
- * garbled band text retouched out) hovering over still water at blue hour.
- * Art-directed: vertical image on phones (can in the lower-middle, headline in
- * the dark top half), wide image on desktop (can right, headline left).
- * Headline, sub and CTA are in the first paint; only the image drifts.
+ * Full-bleed hero: the Aire can floating dead level on still water, with first
+ * light on the horizon. Rendered from the Aire can model, in the same scene as
+ * "A day of pouches" further down. Art-directed: an upright picture on phones
+ * and upright tablets (headline in the dark sky, can below the horizon), a wide one on desktop
+ * (can right, headline left). Headline, sub and CTA are in the first paint;
+ * only the picture drifts.
  */
 export default function Hero() {
   const reduce = !!useReducedMotion()
   const sale = useSaleActive()
   const buyUrl = useBuyUrl()
   const ref = useRef<HTMLElement>(null)
+  const img = useRef<HTMLImageElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   useScrub(ref, scrollYProgress)
 
@@ -34,74 +38,62 @@ export default function Hero() {
       {!reduce && <Keyframes css={CSS} />}
       <div style={reduce ? undefined : { animationName: 'hero-img' }} className={`absolute inset-0 ${reduce ? '' : 'sa'}`}>
         <div className={`h-full w-full ${reduce ? '' : 'hero-in'}`}>
-          <div className="h-full w-full [@media(max-height:720px)_and_(max-width:767px)]:translate-y-[9%] [@media(min-height:761px)_and_(max-height:820px)_and_(max-width:374px)]:translate-y-[4%] [@media(max-height:760px)_and_(max-width:374px)]:translate-y-[9%]">
           <picture>
-            <source media="(min-width: 768px)" srcSet="/images/discover/hero-wide.webp" />
+            <source media="(min-width: 768px) and (min-aspect-ratio: 1/1)" srcSet="/images/discover/hero-night-wide.webp" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/discover/hero-vertical.webp"
-              alt="The Aire Calm Mint can hovering over still water"
+              ref={img}
+              src="/images/discover/hero-night-tall.webp"
+              alt="The Aire Calm Mint can floating level on still water"
               fetchPriority="high"
-              className="h-full w-full object-cover object-[50%_70%] md:object-[70%_50%]"
+              className="h-full w-full object-cover object-[50%_100%] wide:object-[78%_60%]"
             />
           </picture>
-          </div>
+          <WaterRipple img={img} wide={heroWide} tall={heroTall} tallWhen="(max-width: 767px), (max-aspect-ratio: 999/1000)" className="object-cover object-[50%_100%] wide:object-[78%_60%]" />
         </div>
       </div>
       {/* Legibility scrims */}
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/10 to-ink/85 md:bg-gradient-to-r md:from-ink/90 md:via-ink/40 md:to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-ink/85 to-transparent md:block" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,20,36,0.7)_0%,rgba(10,20,36,0.46)_40%,transparent_58%,transparent_76%,rgba(10,20,36,0.8)_100%)] wide:bg-[linear-gradient(90deg,rgba(10,20,36,0.8)_0%,rgba(10,20,36,0.5)_34%,transparent_62%)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-ink/80 to-transparent wide:block" />
 
       <div
         style={reduce ? undefined : { animationName: 'hero-text' }}
-        className={`${reduce ? '' : 'sa '}relative z-10 mx-auto flex min-h-[100svh] max-w-[1280px] flex-col justify-between px-6 pb-10 pt-[112px] md:justify-center md:px-16 md:pb-32`}
+        className={`${reduce ? '' : 'sa '}relative z-10 mx-auto flex min-h-[100svh] max-w-[1280px] flex-col justify-between px-6 pb-10 pt-[112px] md:px-16 wide:justify-center wide:pb-32`}
       >
         <div className="max-w-[620px]">
-          <div className="[@media(max-height:720px)_and_(max-width:767px)]:hidden"><Eyebrow dark>{hero.eyebrow}</Eyebrow></div>
-          <h1 className="font-serif text-[clamp(2.9rem,12vw,6.6rem)] leading-[0.98] tracking-[-0.03em] [@media(max-height:720px)_and_(max-width:767px)]:text-[2.6rem]">
+          <h1 className="font-serif text-[clamp(2.9rem,12vw,6.6rem)] leading-[1] tracking-[-0.026em] [@media(max-height:720px)_and_(max-width:767px)]:text-[2.6rem]">
             {hero.titleLine1}
             <br />
-            <GradientText tone="cool" className="italic">{hero.titleLine2}</GradientText>
+            <span className="text-sky-light">{hero.titleLine2}</span>
           </h1>
-          <p className="mt-4 max-w-[440px] text-[0.98rem] font-light leading-[1.55] text-white/85 md:mt-6 md:text-[1.12rem]">
+          <p className="mt-4 max-w-[460px] text-[1rem] leading-[1.55] text-white/90 md:mt-7 md:text-[1.18rem]">
             <Dag>{hero.sub}</Dag>
           </p>
-          <ul aria-label="What's not in it" className="mt-5 flex items-center text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-white/85 max-[374px]:text-[0.6rem] max-[374px]:tracking-[0.1em] md:mt-8 md:text-[0.7rem] md:tracking-[0.18em]">
-            {hero.chips.map((c, i) => (
-              <li key={c} className={`whitespace-nowrap ${i ? 'ml-3 border-l border-white/30 pl-3 md:ml-5 md:pl-5' : ''}`}>
-                {c}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 text-[1rem] font-medium leading-[1.55] text-white max-[374px]:text-[0.92rem] md:mt-4 md:text-[1.18rem]">{hero.without}</p>
         </div>
 
-        <div className="md:mt-8">
+        <div className="wide:mt-8">
           <div className="flex flex-wrap items-center gap-5">
             <a
               href={buyUrl}
               aria-label={sale ? hero.ctaPrimarySaleAria : undefined}
-              className="group/cta inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-4 pl-8 pr-6 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-navy shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-transform duration-200 hover:-translate-y-0.5"
+              className="inline-block whitespace-nowrap rounded-full bg-white px-9 py-4 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-navy transition-colors duration-200 hover:bg-sky-light"
             >
               {sale ? hero.ctaPrimarySale : hero.ctaPrimary}
-              <span aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-1">→</span>
             </a>
-            <a href="#why" className="group hidden min-h-[44px] items-center md:flex gap-1.5 whitespace-nowrap px-1 text-[0.85rem] font-medium text-white/85 transition-colors hover:text-white">
+            <a href="#why" className="hidden min-h-[44px] items-center whitespace-nowrap px-1 text-[1rem] font-medium text-white underline decoration-white/35 underline-offset-[6px] transition-colors hover:decoration-white md:flex">
               {hero.ctaSecondary}
-              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
             </a>
           </div>
-          <p className="mt-3.5 text-[0.72rem] tracking-[0.02em] text-white/65 md:hidden">{hero.factLine}</p>
+          <p className="mt-3.5 text-[0.82rem] text-white/75 wide:hidden">{hero.factLine}</p>
         </div>
 
-        {/* Desktop: plain product facts on a ruled strip along the bottom */}
-        <dl className="absolute inset-x-16 bottom-9 hidden grid-cols-3 border-t border-white/15 pt-5 md:grid">
-          {hero.facts.map((f, i) => (
-            <div key={f.k} className={i ? 'border-l border-white/15 pl-8' : ''}>
-              <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-sky-deep">{f.k}</dt>
-              <dd className="mt-1.5 text-[0.98rem] font-light text-white/90">{f.v}</dd>
-            </div>
+        {/* Desktop: plain product facts along the bottom */}
+        <ul className="absolute inset-x-16 bottom-9 hidden gap-x-12 text-[0.95rem] text-white/80 wide:flex">
+          {hero.facts.map((f) => (
+            <li key={f}>{f}</li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   )

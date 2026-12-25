@@ -25,21 +25,18 @@ import { SALE_CODE, SALE_PERCENT } from '@/lib/sale'
 
 export const hero = {
   eyebrow: 'The balance pouch',
+  chips: ['No nicotine', 'No caffeine', 'No stimulants'],
   titleLine1: 'Calm focus,',
   titleLine2: 'in a pouch.',
   sub: 'Aire is a mint pouch made with L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron for calm, clear focus.†',
-  chips: ['No nicotine', 'No caffeine', 'No stimulants'],
+  without: 'No nicotine. No caffeine. No stimulants.',
   ctaPrimary: 'Try Aire',
   /** Shown while the sale is live; the percent comes from SALE_PERCENT. */
   ctaPrimarySale: `Try Aire · ${SALE_PERCENT}% off`,
   ctaPrimarySaleAria: `Try Aire · ${SALE_PERCENT}% off with code ${SALE_CODE}`,
   ctaSecondary: 'Why it’s different',
-  /** Plain product facts, shown as a ruled strip under the hero on desktop. */
-  facts: [
-    { k: 'In every can', v: '15 Calm Mint pouches' },
-    { k: 'In every pouch', v: '185 mg AireComplex Blend' },
-    { k: 'Shipping', v: 'Free on U.S. orders over $50' },
-  ],
+  /** Plain product facts, along the bottom of the hero on desktop. */
+  facts: ['15 Calm Mint pouches in every can', '185 mg AireComplex Blend in every pouch', 'Free U.S. shipping over $50'],
   factLine: '15 pouches per can · Free shipping over $50',
 }
 

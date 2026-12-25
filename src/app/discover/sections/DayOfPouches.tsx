@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
 import { dayOfPouches } from '../content'
 import Dag from './Dag'
+import WaterRipple from './WaterRipple'
+import { nightWide } from './waterScenes'
 
 /**
  * "A day of pouches": one day, three lines, one above the other. All three
@@ -76,6 +78,7 @@ function Name({ line }: { line: (typeof dayOfPouches.lines)[number] }) {
 export default function DayOfPouches() {
   const reduce = !!useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
+  const img = useRef<HTMLImageElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.3 })
   // The finished chart is the initial markup; it is only hidden once JS can draw it.
   const [armed, setArmed] = useState(false)
@@ -126,16 +129,20 @@ export default function DayOfPouches() {
 
       {/* Aire's line is the horizon itself */}
       <div className="relative -mt-6 h-[460px] md:-mt-[2vw] lg:-mt-[7vw] md:aspect-[2400/1120] md:h-auto">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/discover/night-water-2.webp"
-          alt="A can of Aire Calm Mint floating level on still water at night"
-          width={2400}
-          height={1120}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[76%_50%] [mask-image:linear-gradient(180deg,transparent,#000_26%,#000_86%,transparent)]"
-        />
+        <div className="absolute inset-0 [mask-image:linear-gradient(180deg,transparent,#000_26%,#000_86%,transparent)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={img}
+            src="/images/discover/night-water-2.webp"
+            alt="A can of Aire Calm Mint floating level on still water at night"
+            width={2400}
+            height={1120}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-[76%_50%]"
+          />
+          <WaterRipple img={img} wide={nightWide} className="object-cover object-[76%_50%]" />
+        </div>
         <div className={`absolute inset-x-0 px-6 pb-4 md:px-0 md:pb-5 ${EDGE}`} style={{ bottom: `calc(100% - ${HORIZON})` }}>
           <Name line={level} />
         </div>

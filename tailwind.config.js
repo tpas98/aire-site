@@ -41,5 +41,8 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Landscape screens from tablet size up: the homepage hero's side-by-side layout
+    require('tailwindcss/plugin')(({ addVariant }) => addVariant('wide', '@media (min-width: 768px) and (min-aspect-ratio: 1/1)')),
+  ],
 }

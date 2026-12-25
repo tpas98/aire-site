@@ -1,8 +1,11 @@
 'use client'
+import { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useBuyUrl } from '@/lib/useSale'
 import { aisleStory } from '../content'
 import Dag from './Dag'
+import WaterRipple from './WaterRipple'
+import { aisleTall, aisleWide } from './waterScenes'
 
 /**
  * The pouch aisle in one picture: three plain cans tipping over in still
@@ -14,6 +17,7 @@ import Dag from './Dag'
 export default function PouchAisle() {
   const buyUrl = useBuyUrl()
   const reduce = !!useReducedMotion()
+  const img = useRef<HTMLImageElement>(null)
   const { title, answer, alt, steps, aire } = aisleStory
 
   return (
@@ -36,19 +40,23 @@ export default function PouchAisle() {
         transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
         className="-mt-10 md:absolute md:inset-x-0 md:top-[7vw] md:mt-0"
       >
-        <picture>
-          <source media="(max-width: 767px)" srcSet="/images/discover/level-water-tall-2.webp" width={1200} height={1600} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/discover/level-water-wide-2.webp"
-            alt={alt}
-            width={2400}
-            height={1350}
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-full [mask-image:linear-gradient(180deg,transparent,#000_20%,#000_74%,rgba(0,0,0,0.7)_84%,rgba(0,0,0,0.22)_94%,transparent)] md:[mask-image:linear-gradient(180deg,transparent,#000_22%,#000_74%,rgba(0,0,0,0.75)_85%,rgba(0,0,0,0.25)_95%,transparent)]"
-          />
-        </picture>
+        <div className="relative [mask-image:linear-gradient(180deg,transparent,#000_20%,#000_74%,rgba(0,0,0,0.7)_84%,rgba(0,0,0,0.22)_94%,transparent)] md:[mask-image:linear-gradient(180deg,transparent,#000_22%,#000_74%,rgba(0,0,0,0.75)_85%,rgba(0,0,0,0.25)_95%,transparent)]">
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/images/discover/level-water-tall-2.webp" width={1200} height={1600} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              ref={img}
+              src="/images/discover/level-water-wide-2.webp"
+              alt={alt}
+              width={2400}
+              height={1350}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </picture>
+          <WaterRipple img={img} wide={aisleWide} tall={aisleTall} />
+        </div>
       </motion.div>
 
       <ul className="relative z-10 -mt-6 px-6 md:mt-[28.4vw] md:h-[15vw] md:min-h-[210px] md:px-0">
