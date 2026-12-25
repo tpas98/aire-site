@@ -7,18 +7,12 @@ export default function NotFoundActions() {
   const buyUrl = useBuyUrl()
   const sale = useSaleActive()
   return (
-    <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-      <a
-        href="/"
-        className="inline-block rounded-full border border-white/40 px-8 py-4 text-center text-[1.0625rem] font-medium text-white transition-all duration-200 hover:border-white/60"
-      >
-        Back to home
-      </a>
-      <a
-        href={buyUrl}
-        className="btn-primary inline-block rounded-full bg-white px-8 py-4 text-center text-[1.0625rem] font-semibold text-navy"
-      >
+    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href={buyUrl} className="btn bg-white text-navy hover:bg-sky-light">
         {sale ? `Shop Aire · ${SALE_PERCENT}% off` : 'Shop Aire'}
+      </a>
+      <a href="/" className="link inline-flex min-h-[44px] items-center text-[1.0625rem] font-medium">
+        Back to home
       </a>
     </div>
   )

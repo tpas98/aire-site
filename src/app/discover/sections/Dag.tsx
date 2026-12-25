@@ -1,38 +1,18 @@
-'use client'
 import { Fragment } from 'react'
 
-/**
- * Shared primitives for the homepage.
- *
- * Colour story: other pouches are metal (graphite, silver, navy, slate) and only
- * Aire is in colour (sky-light -> sky -> teal). No warm or purple accents.
- */
-export const GRADIENT = {
-  cool: 'linear-gradient(92deg, #c8e6f5 0%, #7ec2df 55%, #84afb5 100%)',
-} as const
+/** Names that must never break at their hyphen ("L-" / "Tyrosine"). */
+const WHOLE = /(L-Theanine|L-Tyrosine)/
 
-/** Renders text, setting each dagger (U+2020) as a small superscript. */
+/** Renders copy: each dagger (U+2020) as a small superscript, each ingredient name in one piece. */
 export default function Dag({ children }: { children: string }) {
-  const parts = children.split('†')
   return (
     <>
-      {parts.map((p, i) => (
+      {children.split('†').map((part, i) => (
         <Fragment key={i}>
-          {p}
-          {i < parts.length - 1 && <sup aria-hidden="true" className="text-[0.6em] align-super">†</sup>}
+          {i > 0 && <sup aria-hidden="true" className="relative -top-[0.42em] ml-[0.04em] align-baseline text-[0.62em] leading-none">†</sup>}
+          {part.split(WHOLE).map((t, j) => (j % 2 ? <span key={j} className="whitespace-nowrap">{t}</span> : t))}
         </Fragment>
       ))}
     </>
-  )
-}
-
-/** Section eyebrow. `dark` for use on ink / navy backgrounds. */
-export function Eyebrow({ children, dark = false, center = false, light }: { children: React.ReactNode; dark?: boolean; center?: boolean; light?: boolean }) {
-  const onDark = dark || light
-  return (
-    <div className={`mb-4 flex items-center gap-3 ${center ? 'justify-center' : ''}`}>
-      <span aria-hidden="true" className={`block h-px w-8 ${onDark ? 'bg-sky-deep/70' : 'bg-accent'}`} />
-      <span className={`text-[0.68rem] font-semibold uppercase tracking-[0.22em] ${onDark ? 'text-sky-deep' : 'text-navy-mid'}`}>{children}</span>
-    </div>
   )
 }

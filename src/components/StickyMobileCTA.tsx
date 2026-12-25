@@ -4,17 +4,16 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 import { useBuyUrl, useSaleActive } from '@/lib/useSale'
 
-/** Defaults are the homepage bar; /discover passes offer-led copy. */
+/** `saleOffer` is the copy used instead of the defaults while the sale is live. */
 export default function StickyMobileCTA({
-  label = '4-Pack · 60 Pouches',
+  label = '4 cans, 60 pouches',
   price = '$45.99',
-  cta = 'Order Now',
+  cta = 'Shop Aire',
   saleOffer,
 }: {
   label?: string
   price?: string
   cta?: string
-  /** Copy used instead of the defaults while the sale is live. */
   saleOffer?: { label: string; price: string; cta: string }
 } = {}) {
   const sale = useSaleActive()
@@ -34,8 +33,8 @@ export default function StickyMobileCTA({
   return (
     <>
     {/* Room at the end of the page so the fixed bar never covers the footer's
-        last lines (the FDA disclaimer). Same navy as the footer and the bar. */}
-    <div aria-hidden="true" className="bg-navy md:hidden" style={{ height: 'calc(72px + env(safe-area-inset-bottom))' }} />
+        last lines (the FDA disclaimer). Same ink as the footer. */}
+    <div aria-hidden="true" className="bg-ink md:hidden" style={{ height: 'calc(72px + env(safe-area-inset-bottom))' }} />
     <AnimatePresence>
       {visible && (
         <motion.div

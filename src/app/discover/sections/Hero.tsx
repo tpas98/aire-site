@@ -57,13 +57,14 @@ export default function Hero() {
       </div>
       {/* Legibility scrims */}
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,20,36,0.7)_0%,rgba(10,20,36,0.46)_40%,transparent_58%,transparent_76%,rgba(10,20,36,0.8)_100%)] wide:bg-[linear-gradient(90deg,rgba(10,20,36,0.8)_0%,rgba(10,20,36,0.5)_34%,transparent_62%)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-40 bg-gradient-to-b from-ink/60 to-transparent wide:block" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-ink/80 to-transparent wide:block" />
 
       <div
         style={reduce ? undefined : { animationName: 'hero-text' }}
         className={`${reduce ? '' : 'sa '}relative z-10 edge flex min-h-[100svh] flex-col justify-between pb-10 pt-[112px] wide:justify-center wide:pb-32`}
       >
-        <div className="max-w-[720px]">
+        <div className="max-w-[720px] wide:max-w-[max(720px,50vw)]">
           <h1 className="font-serif text-[clamp(2.9rem,12vw,6.6rem)] wide:text-[clamp(4rem,7.6vw,9.4rem)] leading-[1] tracking-[-0.026em] [@media(max-height:720px)_and_(max-width:767px)]:text-[2.6rem]">
             {hero.titleLine1}
             <br />

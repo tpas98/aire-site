@@ -21,6 +21,7 @@
 export const DISCLAIMER =
   '† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.'
 
+import type { Question } from '@/components/Questions'
 import { SALE_CODE, SALE_PERCENT } from '@/lib/sale'
 
 export const hero = {
@@ -30,25 +31,15 @@ export const hero = {
   titleLine2: 'in a pouch.',
   sub: 'Aire is a mint pouch made with L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron for calm, clear focus.†',
   without: 'No nicotine. No caffeine. No stimulants.',
-  ctaPrimary: 'Try Aire',
+  ctaPrimary: 'Shop Aire',
   /** Shown while the sale is live; the percent comes from SALE_PERCENT. */
-  ctaPrimarySale: `Try Aire · ${SALE_PERCENT}% off`,
-  ctaPrimarySaleAria: `Try Aire · ${SALE_PERCENT}% off with code ${SALE_CODE}`,
+  ctaPrimarySale: `Shop Aire · ${SALE_PERCENT}% off`,
+  ctaPrimarySaleAria: `Shop Aire · ${SALE_PERCENT}% off with code ${SALE_CODE}`,
   ctaSecondary: 'Why it’s different',
   /** Plain product facts, along the bottom of the hero on desktop. */
   facts: ['15 Calm Mint pouches in every can', '185 mg AireComplex Blend in every pouch', 'Free U.S. shipping over $50'],
   factLine: '15 pouches per can · Free shipping over $50',
 }
-
-/**
- * Pinned scene: the can turns while three lines resolve. `tone` picks the
- * gradient: warm = stimulation, deep = sedation, cool = calm.
- */
-export const spinLines = [
-  { text: 'Most pouches are built to wind you up.', tone: 'warm' },
-  { text: 'Some are built to knock you out.', tone: 'deep' },
-  { text: 'Aire is built to level you out.', tone: 'cool' },
-] as const
 
 /**
  * The pouch-aisle story, in one picture: three unbranded cans tipping over in
@@ -71,82 +62,45 @@ export const aisleStory = {
     swatch: '#a9dcf0',
     title: 'No nicotine, caffeine or stimulants.',
     sub: 'Four ingredients for calm, clear focus.\u2020',
-    cta: 'Try Aire',
+    cta: 'Shop Aire',
   },
-}
-
-/** The aisle mapped on one axis, wired to out. `pos` is 0 (wired) to 1 (out). */
-export const spectrum = {
-  eyebrow: 'The pouch aisle, mapped',
-  title: 'Every other pouch moves you. Aire is built for the middle.',
-  ends: { top: 'Wired', mid: 'Level', bottom: 'Out' },
-  items: [
-    { name: 'Energy pouches', note: 'Many have 100–200 mg caffeine', pos: 0.06 },
-    { name: 'Nicotine pouches', note: 'A nicotine buzz', pos: 0.19 },
-    { name: 'Focus pouches', note: 'Caffeine or its metabolites', pos: 0.32 },
-    { name: 'Sleep pouches', note: 'Melatonin, for bedtime', pos: 0.94 },
-  ],
-  aire: { name: 'Aire', note: 'No nicotine. No caffeine. No stimulants.' },
-}
-
-/** Consultant-style "by the numbers". Each stat cites `sources`. */
-export const caseForCalm = {
-  title: 'Why the middle matters.',
-  stats: [
-    {
-      value: 2,
-      unit: 'hrs',
-      label: 'Nicotine’s average half-life',
-      body: 'It fades fast, which is why one pouch so often turns into the next.',
-      src: 1,
-    },
-    {
-      value: 5,
-      unit: 'hrs',
-      label: 'Caffeine’s average half-life',
-      body: 'A 3 p.m. energy pouch is still about half there at 8 p.m.',
-      src: 2,
-    },
-    {
-      value: 0,
-      unit: 'mg',
-      label: 'Nicotine, caffeine or stimulants in Aire',
-      body: 'Nothing to wear off, nothing keeping you up. Just four ingredients for calm focus.†',
-      src: 0,
-    },
-  ],
 }
 
 /** One day, three lines on the same scale. `notes` sit on the line at that hour. */
 /** `clear`: hour whose height the note sits at, when its own would cross the line. */
 type DayNote = { hour: number; text: string; below?: boolean; end?: boolean; clear?: number }
-type DayLine = { key: 'nic' | 'caf' | 'aire'; name: string; body: string; notes: DayNote[] }
+/** `fact` is the number behind the line; `src` points to `sources`. */
+type DayLine = { key: 'nic' | 'caf' | 'aire'; name: string; body: string; fact: string; src?: number; notes: DayNote[] }
 export const dayOfPouches: { title: string; caption: string; lines: DayLine[]; hours: { at: number; label: string }[] } = {
-  title: 'A day of pouches',
+  title: 'A day of pouches.',
   caption: 'Illustration of the pattern, not clinical data.',
   lines: [
     {
       key: 'nic',
       name: 'Nicotine',
       body: 'Up, down, then the next pouch.',
+      fact: 'Half is gone in about 2 hours.',
+      src: 1,
       notes: [8, 10, 12, 14, 16, 18].map((h, i) => ({ hour: h + 0.42, text: String(i + 1) })),
     },
     {
       key: 'caf',
       name: 'Caffeine',
       body: 'A spike, then the slide.',
+      fact: 'Half is still there after about 5 hours.',
+      src: 2,
       notes: [
         { hour: 13, text: 'The 1 p.m. slide', below: true },
         { hour: 19.6, text: 'Still in you at 8 p.m.', end: true, clear: 16 },
       ],
     },
-    { key: 'aire', name: 'Aire', body: 'Built to keep you level.\u2020', notes: [] },
+    { key: 'aire', name: 'Aire', body: 'Built to keep you level.\u2020', fact: 'No nicotine and no caffeine to wear off.', notes: [] },
   ],
   hours: [
     { at: 8, label: '8 a.m.' },
-    { at: 11, label: '11 a.m.' },
-    { at: 14, label: '2 p.m.' },
-    { at: 17, label: '5 p.m.' },
+    { at: 12, label: 'Noon' },
+    { at: 16, label: '4 p.m.' },
+    { at: 20, label: '8 p.m.' },
   ],
 }
 
@@ -179,39 +133,31 @@ export const aisle = {
 
 export const howItWorks = {
   title: 'Pop one in. Settle in.',
+  alt: 'One white pouch hovering above an open can of Aire Calm Mint on dark, still water',
   steps: [
     { title: 'Pop one in', body: 'Tuck a pouch under your top lip. Nothing to chew, nothing to light, nothing to spit.' },
-    { title: 'Give it a few minutes', body: 'A light mint tingle and no buzz. Most people notice a calmer, steadier headspace within about ten minutes.†' },
+    { title: 'Give it a few minutes', body: 'A light mint tingle and no buzz. Most people notice a calmer, steadier headspace within 5 to 15 minutes.†' },
     { title: 'Keep it in up to an hour', body: 'Then toss it. Most people use 4 to 6 a day, morning or night. No caffeine to keep you up.' },
   ],
 }
 
-export const moments = {
-  title: 'When people reach for it.',
-  items: [
-    { title: 'Before the big meeting', body: 'Instead of a third coffee.' },
-    { title: 'Deep work blocks', body: 'Steady, not wired.†' },
-    { title: 'The drive home', body: 'A pouch with no nicotine in it.' },
-    { title: 'Winding down', body: 'No caffeine, so nights stay yours.' },
-  ],
-}
-
 /**
- * Lower-risk quotes from the homepage set (calm / focus / routine). No
- * "Verified" badge. Confirm these are real, consenting customers before paid traffic.
+ * Each quote is paired with the moment it describes. Lower-risk quotes from the
+ * customer set (calm / focus / routine), no "Verified" badge. Confirm these are
+ * real, consenting customers before paid traffic.
  */
 export const reviews = {
-  title: 'What level feels like.',
+  title: 'When people reach for it.',
   items: [
-    { text: 'I keep a can in my desk and use one before big meetings instead of reaching for caffeine. It takes the edge off without killing my energy.', author: 'Vivek', tag: 'Entrepreneur' },
-    { text: 'When my mind is racing I’ll pop one in, and within about 10 minutes I feel more centered. Not sleepy, just clearer.', author: 'Mitch', tag: 'Engineering student' },
-    { text: 'I can use these morning or night and not worry about my sleep. One during work, maybe another after dinner. No jitters. Just steady.', author: 'Alex', tag: 'Private equity' },
-    { text: 'I work long hours and get irritable deep in problem-solving. These help me stay level. Calm, steady focus without feeling dulled out.', author: 'Anthony', tag: 'Computer scientist' },
+    { when: 'Before a big meeting', text: 'I keep a can in my desk and use one before big meetings instead of reaching for caffeine. It takes the edge off without killing my energy.', author: 'Vivek', tag: 'Entrepreneur' },
+    { when: 'Deep in the work', text: 'I work long hours and get irritable deep in problem-solving. These help me stay level. Calm, steady focus without feeling dulled out.', author: 'Anthony', tag: 'Computer scientist' },
+    { when: 'When the mind won’t stop', text: 'When my mind is racing I’ll pop one in, and within about 10 minutes I feel more centered. Not sleepy, just clearer.', author: 'Mitch', tag: 'Engineering student' },
+    { when: 'After dinner', text: 'I can use these morning or night and not worry about my sleep. One during work, maybe another after dinner. No jitters. Just steady.', author: 'Alex', tag: 'Private equity' },
   ],
   footnote: 'Individual experiences vary.',
 }
 
-export const faqs: { q: string; a: string; more?: { label: string; href: string } }[] = [
+export const faqs: Question[] = [
   { q: 'Is Aire a nicotine pouch?', a: 'No. Aire comes in the pouch format you know, but it contains no nicotine and no tobacco. It’s a dietary supplement pouch made with L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.' },
   { q: 'How is it different from energy or focus pouches?', a: 'Energy pouches are built on caffeine, and many have 100 to 200 mg a pouch. Many focus pouches use caffeine or a caffeine metabolite such as paraxanthine. Aire has no caffeine and no stimulants. It’s built for calm, clear focus rather than a lift.†' },
   { q: 'Is Aire a nootropic?', a: 'Aire is a dietary supplement. Its ingredients are common in focus and stress-support formulas, but we don’t promise cognitive enhancement. We built it to help you feel calm and clear.†' },
@@ -223,12 +169,12 @@ export const faqs: { q: string; a: string; more?: { label: string; href: string 
 ]
 
 export const offer = {
-  stamp: 'No nicotine. No caffeine.',
   title: 'Find your balance.',
-  sub: `Calm Mint, 4 cans. ${SALE_PERCENT}% off for Black Friday with code ${SALE_CODE}, applied automatically.`,
-  subRegular: 'Calm Mint, 4 cans, 15 pouches to a can.',
-  cta: 'Try Aire',
-  ctaAria: `Try Aire, ${SALE_PERCENT}% off with code ${SALE_CODE}`,
+  pack: '4 cans, 60 pouches',
+  note: 'Calm Mint. $8 shipping in the U.S., free over $50.',
+  saleNote: `Calm Mint. ${SALE_PERCENT}% off for Black Friday with code ${SALE_CODE}, applied automatically.`,
+  cta: 'Shop Aire',
+  ctaAria: `Shop Aire, ${SALE_PERCENT}% off with code ${SALE_CODE}`,
 }
 
 /** Category facts behind the numbers. Kept generic: no brand names on the page. */

@@ -21,7 +21,7 @@ export default function TermsOfService() {
 
           <section>
             <h2>2. Products and Health Disclaimer</h2>
-            <p>Aire Flow Pouches are wellness lifestyle products. <strong>THE FOLLOWING STATEMENTS HAVE NOT BEEN EVALUATED BY THE U.S. FOOD AND DRUG ADMINISTRATION. AIRE PRODUCTS ARE NOT INTENDED TO DIAGNOSE, TREAT, CURE, OR PREVENT ANY DISEASE OR MEDICAL CONDITION.</strong> Results may vary. Individual results are not guaranteed.</p>
+            <p>Aire Pouches are wellness lifestyle products. <strong>THE FOLLOWING STATEMENTS HAVE NOT BEEN EVALUATED BY THE U.S. FOOD AND DRUG ADMINISTRATION. AIRE PRODUCTS ARE NOT INTENDED TO DIAGNOSE, TREAT, CURE, OR PREVENT ANY DISEASE OR MEDICAL CONDITION.</strong> Results may vary. Individual results are not guaranteed.</p>
             <p className="mt-3">Our products are intended for use by adults aged 18 and older. Do not use if you are pregnant or nursing. If you have any pre-existing medical conditions, are taking prescription medications, or have concerns about using dietary supplement ingredients, consult a qualified healthcare provider before use. Keep out of reach of children.</p>
             <p className="mt-3">By purchasing Aire products, you acknowledge that you have read and understood this health disclaimer and that Aire makes no health claims beyond what is expressly stated and legally permitted.</p>
           </section>
@@ -57,22 +57,22 @@ export default function TermsOfService() {
 
           <section>
             <h2>8. Product Safety, Known Risks, and Assumption of Risk</h2>
-            <p>Please read this section carefully before using Aire Flow Pouches. By purchasing and using our products, you acknowledge and accept the following:</p>
+            <p>Please read this section carefully before using Aire Pouches. By purchasing and using our products, you acknowledge and accept the following:</p>
 
-            <h3 className="font-serif text-[1.1rem] text-navy mt-6 mb-2">8a. Proper Use</h3>
-            <p>Aire Flow Pouches are designed to be placed between the cheek and gum, or upper lip and gum, for a limited duration only. <strong>DO NOT swallow the pouch.</strong> DO NOT chew, tear, or cut the pouch. Remove and discard the pouch after use. Do not use more than the recommended number of pouches per day as described on the product packaging. Consult the packaging insert for full usage instructions before use.</p>
+            <h3 className="mb-2 mt-6">8a. Proper Use</h3>
+            <p>Aire Pouches are designed to be placed between the cheek and gum, or upper lip and gum, for a limited duration only. <strong>DO NOT swallow the pouch.</strong> DO NOT chew, tear, or cut the pouch. Remove and discard the pouch after use. Do not use more than the recommended number of pouches per day as described on the product packaging. Consult the packaging insert for full usage instructions before use.</p>
 
-            <h3 className="font-serif text-[1.1rem] text-navy mt-6 mb-2">8b. Choking and Aspiration Hazard</h3>
-            <p><strong>CHOKING HAZARD:</strong> Aire Flow Pouches present a choking and aspiration risk if swallowed or inhaled. Keep products out of reach of children and pets at all times. Do not use this product while sleeping, immediately before sleeping, or in any situation where you may be unable to consciously control retention of the pouch in your mouth. Do not use this product if you have difficulty swallowing, a history of choking incidents, or any condition affecting your ability to safely retain a small object in your mouth. In the event of accidental ingestion or if you experience difficulty breathing, call 911 or your local emergency services immediately and contact Poison Control at <strong>1-800-222-1222</strong>.</p>
+            <h3 className="mb-2 mt-6">8b. Choking and Aspiration Hazard</h3>
+            <p><strong>CHOKING HAZARD:</strong> Aire Pouches present a choking and aspiration risk if swallowed or inhaled. Keep products out of reach of children and pets at all times. Do not use this product while sleeping, immediately before sleeping, or in any situation where you may be unable to consciously control retention of the pouch in your mouth. Do not use this product if you have difficulty swallowing, a history of choking incidents, or any condition affecting your ability to safely retain a small object in your mouth. In the event of accidental ingestion or if you experience difficulty breathing, call 911 or your local emergency services immediately and contact Poison Control at <strong>1-800-222-1222</strong>.</p>
 
-            <h3 className="font-serif text-[1.1rem] text-navy mt-6 mb-2">8c. Allergic Reactions and Adverse Effects</h3>
+            <h3 className="mb-2 mt-6">8c. Allergic Reactions and Adverse Effects</h3>
             <p>Our products contain botanical extracts and supplement ingredients including L-Theanine, Rhodiola Rosea, L-Tyrosine, and Saffron Extract. Individuals may have unknown sensitivities or allergies to one or more of these ingredients. Potential adverse effects may include, but are not limited to, oral irritation or sensitivity at the site of use, allergic reaction (including rash, hives, swelling, or difficulty breathing), nausea, headache, or interactions with prescription medications. <strong>DISCONTINUE USE IMMEDIATELY</strong> and seek medical attention if you experience any adverse reaction.</p>
 
-            <h3 className="font-serif text-[1.1rem] text-navy mt-6 mb-2">8d. Voluntary Assumption of Risk</h3>
+            <h3 className="mb-2 mt-6">8d. Voluntary Assumption of Risk</h3>
             <p>BY PURCHASING AND USING AIRE PRODUCTS, YOU VOLUNTARILY ASSUME ALL RISKS ASSOCIATED WITH THEIR USE, INCLUDING BUT NOT LIMITED TO THE RISKS OF CHOKING, ASPIRATION, ALLERGIC REACTION, ADVERSE EFFECTS FROM SUPPLEMENT INGREDIENTS, AND INTERACTIONS WITH MEDICATIONS OR EXISTING HEALTH CONDITIONS. You acknowledge that you have read and understood all product warnings and instructions, that you have consulted a healthcare provider if you have any relevant health condition, and that you are using the product voluntarily and at your own risk.</p>
             <p className="mt-3">Aire shall not be liable for any injury, illness, adverse reaction, or other harm resulting from: (a) use of the product in a manner inconsistent with product labeling or these Terms; (b) pre-existing medical conditions or undisclosed allergies; (c) use by individuals under 18 years of age; (d) failure to discontinue use upon experiencing adverse effects; or (e) misuse, modification, or storage of the product in a manner inconsistent with our instructions.</p>
 
-            <h3 className="font-serif text-[1.1rem] text-navy mt-6 mb-2">8e. Not a Substitute for Medical Care</h3>
+            <h3 className="mb-2 mt-6">8e. Not a Substitute for Medical Care</h3>
             <p>Aire products are not a substitute for professional medical advice, diagnosis, or treatment. Nothing in our product labeling, website, or marketing materials constitutes medical advice. Always seek the guidance of a qualified healthcare provider with questions you may have regarding a medical condition or before starting any new supplement regimen.</p>
           </section>
 

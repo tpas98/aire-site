@@ -97,7 +97,7 @@ export default function ClassicHome() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
       <SaleBanner />
-      <Navbar />
+      <Navbar solid />
       <Ticker />
       <Hero />
       <LifestyleStrip />

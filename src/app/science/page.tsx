@@ -1,11 +1,12 @@
 import DocPage from '@/components/DocPage'
 import Link from "next/link"
+import Dag from '../discover/sections/Dag'
 
 const evidence = [
   {
     name: "L-Theanine",
     claim:
-      "Promotes a relaxed but alert state. In human studies, L-theanine has been associated with increased alpha-wave activity in the brain — an EEG pattern linked to relaxed alertness rather than drowsiness.",
+      "Promotes a relaxed but alert state. In human studies, L-theanine has been associated with increased alpha-wave activity in the brain, an EEG pattern linked to relaxed alertness rather than drowsiness.",
     cite: "Nobre AC, Rao A, Owen GN. L-theanine, a natural constituent in tea, and its effect on mental state. Asia Pac J Clin Nutr. 2008;17(S1):167–168.",
     pmid: "18296328",
   },
@@ -17,18 +18,18 @@ const evidence = [
     pmid: "11081987",
   },
   {
+    name: "L-Tyrosine",
+    claim:
+      "A review of the human literature found that tyrosine supplementation tends to support cognitive performance specifically under stress or high cognitive demand, when neurotransmitter turnover is elevated, rather than producing a general effect at rest.",
+    cite: "Jongkees BJ, Hommel B, Kühn S, Colzato LS. Effect of tyrosine supplementation on clinical and healthy populations under stress or cognitive demands — A review. J Psychiatr Res. 2015;70:50–57.",
+    pmid: "26424423",
+  },
+  {
     name: "Saffron",
     claim:
       "A standardized saffron (Crocus sativus) extract has been studied in randomized, double-blind, placebo-controlled trials for its effects on mood and general wellbeing in adults, including adults experiencing low mood.",
     cite: "Lopresti AL, et al. An Examination into the Effects of a Saffron Extract [...] on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial. J Nutr. 2025.",
     pmid: "40414301",
-  },
-  {
-    name: "L-Tyrosine",
-    claim:
-      "A review of the human literature found that tyrosine supplementation tends to support cognitive performance specifically under stress or high cognitive demand — when neurotransmitter turnover is elevated — rather than producing a general effect at rest.",
-    cite: "Jongkees BJ, Hommel B, Kühn S, Colzato LS. Effect of tyrosine supplementation on clinical and healthy populations under stress or cognitive demands — A review. J Psychiatr Res. 2015;70:50–57.",
-    pmid: "26424423",
   },
 ]
 
@@ -49,7 +50,7 @@ const schema = {
 export const metadata = {
   title: "The Science Behind Aire | Research on L-Theanine, Rhodiola Rosea, Saffron & L-Tyrosine",
   description:
-    "The published human research behind each Aire ingredient — with PubMed citations and an honest account of what the evidence does and does not show.",
+    "The published human research behind each Aire ingredient, with PubMed citations and an honest account of what the evidence does and does not show.",
   alternates: { canonical: 'https://airepouches.com/science' },
   openGraph: {
     title: "The Science Behind Aire",
@@ -61,45 +62,43 @@ export const metadata = {
 export default function SciencePage() {
   return (
     <DocPage
-      title={<>The science behind Aire</>}
-      sub={<>What the research shows — and what it doesn&apos;t.</>}
-      note={<>† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</>}
+      title={<>The science behind Aire.</>}
+      sub={<>What the research shows, and what it doesn’t.</>}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="space-y-8">
           <section>
             <p>
               Aire contains four active ingredients. Below is what the published human research actually shows
-              for each one, followed by a plain account of what that evidence does <em>not</em> establish.†
+              for each one, followed by a plain account of what it does <em>not</em> show.
             </p>
           </section>
 
           {evidence.map((e) => (
             <section key={e.name}>
               <h2>{e.name}</h2>
-              <p className="mb-3">{e.claim}†</p>
-              <p className="text-[1rem] leading-[1.55] text-navy-mid">
+              <p className="mb-3"><Dag>{`${e.claim}†`}</Dag></p>
+              <p className="text-[1rem] leading-[1.55] text-white/70">
                 {e.cite}{' '}
                 <a
                   href={`https://pubmed.ncbi.nlm.nih.gov/${e.pmid}/`}
                   target="_blank"
                   rel="nofollow noopener noreferrer"
-                 
                 >
-                  PMID {e.pmid}
+                  {`PMID\u00a0${e.pmid}`}
                 </a>
               </p>
             </section>
           ))}
 
-          <section className="bg-off-white rounded-xl p-6 md:p-8">
+          <section>
             <h2>What this evidence does and does not show</h2>
             <p className="mb-4">
               We would rather state the limits plainly than let the citations imply more than they support.
             </p>
             <ul className="list-disc pl-5 space-y-3">
               <li>
-                These studies tested the <strong className="text-navy">individual ingredients</strong>,
+                These studies tested the <strong>individual ingredients</strong>,
                 generally as oral capsules or tablets. None of them tested Aire, and none tested this
                 specific combination.
               </li>
@@ -108,11 +107,11 @@ export default function SciencePage() {
                 the rationale for the formula, not a claim about the finished product.
               </li>
               <li>
-                Aire is absorbed buccally — through gum tissue — which is a different route of administration
-                than the oral capsules used in most of this research.
+                Aire is absorbed through the gum, which is a different route than the oral capsules used in most of
+                this research.
               </li>
               <li>
-                Aire is a <strong className="text-navy">dietary supplement</strong>. It is not a drug, not a
+                Aire is a <strong>dietary supplement</strong>. It is not a drug, not a
                 nicotine replacement therapy, and not a smoking or nicotine cessation product.
               </li>
             </ul>
@@ -122,12 +121,12 @@ export default function SciencePage() {
             <h2>Before you use Aire</h2>
             <p>
               Consult your healthcare provider before use if you are pregnant, nursing, taking medication, or
-              managing a medical condition — particularly SSRIs, anti-anxiety medication, or blood thinners.
+              managing a medical condition. Take extra care with SSRIs, anti-anxiety medication and blood thinners.
             </p>
           </section>
 
           <section>
-            <h2>See what&apos;s in a pouch</h2>
+            <h2>See what’s in a pouch</h2>
             <p>
               All four actives and the 185 mg blend total are on the{' '}
               <Link href="/ingredients">ingredients page</Link>.

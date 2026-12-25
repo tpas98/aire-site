@@ -56,3 +56,19 @@ export const insideTall: WaterScene = {
   swell: 0.12,
   glint: 0.1,
 }
+/** The 4-pack, stacked. Same picture and camera as the shop page. */
+export const stackWide: WaterScene = {
+  mask: `${DIR}stack-water-cans.webp`,
+  camera: { el: 15, d: 44, ty: 0, tz: 3, lens: 50, shift: 0.09, fit: 'w' },
+  cans: [[7, 0, 1]],
+  swell: 0.2,
+  glint: 0.1,
+}
+/** One pouch above the open can */
+export const popTall: WaterScene = {
+  mask: `${DIR}pop-water-cans.webp`,
+  camera: { el: 20, d: 24, ty: 0, tz: 2.5, lens: 78, shift: 0, fit: 'h' },
+  cans: [[0, 0, 1]],
+  swell: 0.1,
+  glint: 0.1,
+}

@@ -14,6 +14,8 @@
     overflow-x: hidden;
     overflow-x: clip;
   }
+  /* The colour behind every page, so an overscroll never flashes white */
+  html { @apply bg-ink; }
   body { @apply font-sans text-navy; overflow-x: hidden; overflow-x: clip; }
 }
 
@@ -28,13 +30,27 @@
     .h-section { font-size: clamp(2.8rem, 4.7vw, 6rem); }
     .body-lg { font-size: clamp(1.0625rem, 1.3vw, 1.55rem); }
   }
-  .link { @apply text-deep underline underline-offset-4 transition-colors duration-200 hover:text-navy; text-decoration-color: rgba(44,111,143,0.45); }
+  .link { @apply text-sky-light underline underline-offset-4 transition-colors duration-200 hover:text-white; text-decoration-color: rgba(200,230,245,0.5); }
   .btn { @apply inline-block whitespace-nowrap rounded-full px-9 py-4 text-[1.0625rem] font-semibold leading-none transition-colors duration-200; }
-  .doc { @apply text-navy-mid; max-width: 46em; font-size: 1.125rem; line-height: 1.65; }
-  .doc h2 { @apply font-serif text-navy; font-size: clamp(1.6rem, 2vw, 2.4rem); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
-  .doc section + section { @apply border-t border-navy/15; padding-top: 2rem; }
-  .doc a:not([class]) { @apply text-deep underline underline-offset-4; text-decoration-color: rgba(44,111,143,0.45); }
-  .doc a:not([class]):hover { @apply text-navy; }
+  /* Reading pages: light text on ink */
+  .doc { max-width: 46em; font-size: 1.0625rem; line-height: 1.65; color: rgba(255,255,255,0.84); }
+  @media (min-width: 768px) { .doc { font-size: 1.125rem; } }
+  .doc section { scroll-margin-top: 32px; }
+  .doc section + section { @apply border-t border-white/15; padding-top: 2rem; }
+  .doc h2 { @apply font-serif text-white; font-size: clamp(1.6rem, 2vw, 2.4rem); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+  .doc h3 { @apply font-semibold text-white; }
+  .doc strong { @apply text-white; }
+  .doc li::marker { color: #7ec2df; }
+  .doc a:not([class]) { @apply text-sky-light underline underline-offset-4; text-decoration-color: rgba(200,230,245,0.5); overflow-wrap: anywhere; }
+  .doc a:not([class]):hover { @apply text-white; }
+  /* Water along the top of a reading page, fading into ink. The crop stops above the can in the picture. */
+  .doc-water {
+    height: 340px;
+    background: linear-gradient(90deg, rgba(10,20,36,0.5), rgba(10,20,36,0.3)), url('/images/discover/hero-night-wide.webp') -200px 0 / auto 620px no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent);
+    mask-image: linear-gradient(180deg, #000 25%, transparent);
+  }
+  @media (min-width: 768px) { .doc-water { height: 20vw; background-size: auto, 100% auto; background-position: 0 0; } }
   .btn-primary {
     @apply transition-all duration-[250ms];
     box-shadow: 0 8px 28px rgba(26,46,74,0.22);
@@ -124,10 +140,13 @@
   animation-delay: -0.9999s;
 }
 
-/* Respect users who prefer reduced motion: stop infinite marquees */
 /* The top bar slides in from CSS, so it never waits for JavaScript. */
 @keyframes nav-in { from { transform: translateY(-80px); opacity: 0; } }
 .nav-in { animation: nav-in 0.6s ease-out; }
+
+/* The loose pouch in "Pop one in" drifts, like the water under it. */
+@keyframes hover-pouch { 50% { transform: translateY(-5%) rotate(-2deg); } }
+.hover-pouch { animation: hover-pouch 7s ease-in-out infinite; }
 
 /* 10% popup: a sheet from the bottom on phones, a centred card from tablet up. */
 @keyframes popup-in { from { transform: translateY(40px); opacity: 0; } }
@@ -135,9 +154,11 @@
 .popup { animation: popup-in 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .popup::backdrop { background: rgba(10, 20, 36, 0.6); animation: popup-fade 0.4s ease-out; }
 
+/* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .nav-in,
+  .hover-pouch,
   .popup,
   .popup::backdrop,
   .carousel-track,

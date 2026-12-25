@@ -5,6 +5,8 @@ import { motion } from 'framer-motion'
 
 import { useBuyUrl, useSaleActive } from '@/lib/useSale'
 import { SALE_PERCENT } from '@/lib/sale'
+import { CONTACT_URL } from '@/lib/checkout'
+import { DISCLAIMER } from '@/app/discover/content'
 
 const grain = "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")"
 
@@ -16,20 +18,20 @@ const trust = [
 
 const footerLinks = (buyUrl: string) => ({
   Explore: [
-    { label: 'Home', href: '/' },
     { label: 'Shop Aire', href: buyUrl },
-    { label: 'The Science', href: '/science' },
-    { label: 'Caffeine-Free Pouch Guide', href: '/caffeine-free-pouches' },
-    { label: 'About Us', href: '/about' },
+    { label: 'Ingredients', href: '/ingredients' },
+    { label: 'Science', href: '/science' },
+    { label: 'Compare pouches', href: '/caffeine-free-pouches' },
+    { label: 'About', href: '/about' },
   ],
   Support: [
-    { label: 'FAQ', href: '/#faq' },
-    { label: 'Shipping & Returns', href: '/shipping' },
-    { label: 'Contact Us', href: 'mailto:hello@airepouches.com' },
+    { label: 'FAQ', href: '/faq' },
+    { label: 'Shipping & returns', href: '/shipping' },
+    { label: 'Contact', href: CONTACT_URL },
   ],
   Legal: [
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Privacy policy', href: '/privacy' },
+    { label: 'Terms of service', href: '/terms' },
   ],
 })
 
@@ -98,7 +100,7 @@ export function CTA() {
 export function Footer() {
   const buyUrl = useBuyUrl()
   return (
-    <footer className="bg-navy border-t border-white/10 edge pt-12 md:pt-16 pb-10">
+    <footer className="bg-ink border-t border-white/10 edge pt-12 md:pt-16 pb-10">
       <div className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 md:gap-12 mb-12">
         <div className="col-span-2 md:col-span-1">
           <Image src="/images/logo-240.webp" alt="Aire" width={100} height={36} className="h-8 w-auto mb-4"
@@ -132,8 +134,8 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between gap-4">
-        <span className="text-[0.95rem] text-white/75">© 2026 Aire. All rights reserved.</span>
-        <span className="text-[0.95rem] text-white/75 max-w-[44em] leading-relaxed">† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</span>
+        <span className="whitespace-nowrap text-[0.95rem] text-white/75">© Aire. All rights reserved.</span>
+        <span className="text-[0.95rem] text-white/75 max-w-[44em] leading-relaxed">{DISCLAIMER}</span>
       </div>
     </footer>
   )

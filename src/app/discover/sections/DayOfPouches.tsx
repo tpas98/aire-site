@@ -70,7 +70,16 @@ function Name({ line }: { line: (typeof dayOfPouches.lines)[number] }) {
   return (
     <>
       <h3 className="font-serif text-[1.7rem] leading-tight tracking-[-0.01em] md:text-[clamp(2rem,2.6vw,3.3rem)]" style={{ color: line.key === 'aire' ? '#c8e6f5' : COLOR[line.key] }}>{line.name}</h3>
-      <p className="body-lg mt-0.5 text-white/90"><Dag>{line.body}</Dag></p>
+      <p className="body-lg mt-0.5 text-white"><Dag>{line.body}</Dag></p>
+      <p className="mt-1 text-[1rem] leading-[1.5] text-white/75 md:text-[clamp(0.95rem,1.1vw,1.35rem)]">
+        {line.src ? line.fact.replace(/\s*\S+$/, ' ') : line.fact}
+        {line.src && (
+          <span className="whitespace-nowrap">
+            {line.fact.split(' ').pop()}
+            <a href="#sources" aria-label={`Source ${line.src}`} className="ml-1 align-super text-[0.8rem] text-sky-light underline-offset-2 hover:underline">[{line.src}]</a>
+          </span>
+        )}
+      </p>
     </>
   )
 }
@@ -152,7 +161,7 @@ export default function DayOfPouches() {
             <div className={LANE}>
               <div className="relative h-5 text-[0.9rem] text-white max-[389px]:text-[0.8rem] md:col-start-2 md:text-[clamp(1rem,1.15vw,1.4rem)]">
                 {dayOfPouches.hours.map((h) => (
-                  <span key={h.at} className={`absolute whitespace-nowrap ${h.at === START ? 'left-6 max-[389px]:left-3 md:left-0' : '-translate-x-1/2'}`} style={h.at === START ? undefined : { left: at(h.at) }}>
+                  <span key={h.at} className={`absolute whitespace-nowrap ${h.at === START ? 'left-6 max-[389px]:left-3 md:left-0' : h.at === START + HOURS ? 'right-6 max-[389px]:right-3 md:right-[max(2.5rem,4.4vw)]' : '-translate-x-1/2'}`} style={h.at === START || h.at === START + HOURS ? undefined : { left: at(h.at) }}>
                     {h.label}
                   </span>
                 ))}

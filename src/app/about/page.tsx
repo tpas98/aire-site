@@ -1,5 +1,6 @@
 import DocPage from '@/components/DocPage'
 import Link from "next/link"
+import Dag from '../discover/sections/Dag'
 
 // TODO: add founders here and the section renders automatically.
 const founders: { name: string; role: string; bio: string }[] = []
@@ -39,57 +40,54 @@ export default function AboutPage() {
   return (
     <DocPage
       title={<>About Aire</>}
-      sub={<>Built for the gap nobody filled.</>}
-      note={<>† These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</>}
+      sub={<>A pouch for the part of the day when you just want to feel level.</>}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="space-y-8">
           <section>
             <p>
-              Aire makes nicotine-free, caffeine-free wellness pouches. The company is Drifts LLC, based in
-              Northville, MI. We sell direct at airepouches.com and ship within the United States.
+              Aire makes one thing: a mint pouch with no nicotine and no caffeine. The company is Drifts LLC, based in
+              Northville, Michigan. We sell direct and ship within the United States.
             </p>
           </section>
 
           <section>
             <h2>Why we built it</h2>
             <p className="mb-4">
-              Every pouch on the market was one of three things: nicotine-loaded and addictive, caffeine-heavy
-              and anxiety-inducing, or a single-note nootropic aimed only at focus. None of them worked across
-              a whole day without a trade-off you eventually pay for.
+              Most pouches are built to move you. Nicotine and caffeine push you up, and sleep pouches bring you
+              down. We wanted something for the hours in between: before a meeting, deep in a project, on the
+              drive home.
             </p>
             <p>
-              So we built Aire from scratch — a pouch for people who want to stay grounded without dependency
-              and without a crash. Four active ingredients in one 185 mg blend.†
+              <Dag>So we made a pouch for calm, clear focus.† It has four active ingredients in one 185 mg blend, and no stimulants.</Dag>
             </p>
           </section>
 
           <section>
-            <h2>What we won&apos;t do</h2>
+            <h2>What we won’t do</h2>
             <ul className="list-disc pl-5 space-y-3">
               <li>
-                We don&apos;t market Aire as a nicotine cessation product. It&apos;s a dietary supplement, and
-                we say so everywhere.
+                We don’t market Aire as a way to quit nicotine. It’s a dietary supplement, and we say so everywhere.
               </li>
               <li>
-                We don&apos;t hide what&apos;s in it. Every active, the blend total and the other ingredients
+                We don’t hide what’s in it. Every active, the blend total and the other ingredients
                 are on the <Link href="/ingredients">ingredients page</Link>.
               </li>
               <li>
-                We don&apos;t overstate the research. Our{' '}
+                We don’t overstate the research. Our{' '}
                 <Link href="/science">science page</Link> lists the
-                studies behind each ingredient <em>and</em> what they don&apos;t establish.
+                studies behind each ingredient <em>and</em> what they don’t establish.
               </li>
             </ul>
           </section>
 
           {founders.length > 0 && (
             <section>
-              <h2>Who&apos;s behind Aire</h2>
+              <h2>Who’s behind Aire</h2>
               <div className="space-y-5">
                 {founders.map((f) => (
                   <div key={f.name}>
-                    <h3 className="text-navy font-semibold">{f.name} — {f.role}</h3>
+                    <h3>{f.name}, {f.role}</h3>
                     <p className="mt-1">{f.bio}</p>
                   </div>
                 ))}
@@ -101,8 +99,7 @@ export default function AboutPage() {
             <h2>Contact</h2>
             <p>
               Email <a href="mailto:hello@airepouches.com">hello@airepouches.com</a>.
-              We reply to most messages within one business day. Aire is made by Drifts LLC, Northville, MI,
-              United States.
+              We reply within 2 business days.
             </p>
           </section>
       </div>

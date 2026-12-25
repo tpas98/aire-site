@@ -13,6 +13,9 @@ import { saleActive, SALE_URL } from '@/lib/sale'
 /** Shopify product page — fires ViewContent and AddToCart before checkout. */
 export const PRODUCT_URL = 'https://shop.airepouches.com/products/aire'
 
+/** The shop's contact page: message form, address, returns. */
+export const CONTACT_URL = 'https://shop.airepouches.com/pages/contact'
+
 /**
  * Direct-to-checkout permalink. Faster, but skips ViewContent and AddToCart.
  *

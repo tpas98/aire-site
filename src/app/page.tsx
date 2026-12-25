@@ -12,12 +12,10 @@ import { SALE_CODE, SALE_PERCENT } from '@/lib/sale'
 import { faqs, hero } from './discover/content'
 import Hero from './discover/sections/Hero'
 import PouchAisle from './discover/sections/PouchAisle'
-import CaseForCalm from './discover/sections/CaseForCalm'
 import DayOfPouches from './discover/sections/DayOfPouches'
 import Inside from './discover/sections/Inside'
 import Aisle from './discover/sections/Aisle'
 import HowItWorks from './discover/sections/HowItWorks'
-import Moments from './discover/sections/Moments'
 import Reviews from './discover/sections/Reviews'
 import Faq from './discover/sections/Faq'
 import Offer from './discover/sections/Offer'
@@ -121,22 +119,20 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <SaleBanner />
-      <Navbar overHero />
+      <Navbar />
       <main>
         <Hero />
         <PouchAisle />
-        <CaseForCalm />
         <DayOfPouches />
         <Inside />
         <Aisle />
         <HowItWorks />
-        <Moments />
         <Reviews />
         <Faq title="Fair questions." items={faqs} />
         <Offer />
       </main>
       <Footer />
-      <StickyMobileCTA saleOffer={{ label: 'Black Friday', price: `${SALE_PERCENT}% off · ${SALE_CODE}`, cta: 'Try Aire' }} />
+      <StickyMobileCTA saleOffer={{ label: 'Black Friday', price: `${SALE_PERCENT}% off · ${SALE_CODE}`, cta: 'Shop Aire' }} />
     </>
   )
 }

@@ -94,7 +94,7 @@ const websiteSchema = {
 }
 
 export const viewport = {
-  themeColor: '#1a2e4a',
+  themeColor: '#0a1424',
 }
 
 export default function RootLayout({

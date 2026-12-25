@@ -62,7 +62,8 @@ export default function Measurement() {
       try {
         const url = new URL(anchor.href, window.location.href)
         const isBuy =
-          url.pathname.startsWith('/discount/') || url.hostname === 'shop.airepouches.com'
+          url.pathname.startsWith('/discount/') ||
+          (url.hostname === 'shop.airepouches.com' && !url.pathname.startsWith('/pages/'))
         if (!isBuy) return
         track('buy_click', { location: buyLocation(anchor), path: window.location.pathname })
       } catch {

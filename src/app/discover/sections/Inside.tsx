@@ -1,9 +1,6 @@
-'use client'
-import { useRef } from 'react'
 import { inside } from '../content'
 import Dag from './Dag'
-import WaterRipple from './WaterRipple'
-import { insideTall, insideWide } from './waterScenes'
+import OpenCan from './OpenCan'
 
 /**
  * What's inside: the can itself, open on the same night water as the hero, its
@@ -12,8 +9,6 @@ import { insideTall, insideWide } from './waterScenes'
  * the product is the only thing to look at.
  */
 export default function Inside() {
-  const img = useRef<HTMLImageElement>(null)
-
   return (
     <section id="ingredients" aria-labelledby="inside-title" className="relative overflow-hidden bg-ink text-white lg:flex lg:min-h-[max(63.4vw,680px)] lg:items-center">
       <h2
@@ -24,23 +19,7 @@ export default function Inside() {
         <span className="block text-sky-light">{inside.titleLine2}</span>
       </h2>
 
-      <div className="relative -mt-2 [mask-image:linear-gradient(180deg,transparent,#000_10%,#000_82%,transparent)] md:-mt-10 lg:absolute lg:inset-0 lg:mt-0 lg:[mask-image:linear-gradient(180deg,transparent,#000_9%,#000_84%,transparent)]">
-        <picture>
-          <source media="(max-width: 1023px)" srcSet="/images/discover/open-water-tall-3.webp" width={1200} height={1445} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={img}
-            src="/images/discover/open-water-wide-3.webp"
-            alt={inside.alt}
-            width={2400}
-            height={1520}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full lg:h-full lg:object-cover lg:object-[100%_50%]"
-          />
-        </picture>
-        <WaterRipple img={img} wide={insideWide} tall={insideTall} tallWhen="(max-width: 1023px)" className="lg:object-cover lg:object-[100%_50%]" />
-      </div>
+      <OpenCan className="-mt-2 md:-mt-10 lg:absolute lg:inset-0 lg:mt-0" />
 
       <div className="relative z-10 edge pb-16 lg:w-[52vw] lg:py-[4vw] lg:pr-0">
         <p aria-hidden="true" className="hidden font-serif leading-[1.02] tracking-[-0.022em] lg:block lg:text-[clamp(3rem,4.7vw,5.6rem)]">
