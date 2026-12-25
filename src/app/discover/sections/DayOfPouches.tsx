@@ -150,9 +150,9 @@ export default function DayOfPouches() {
           <div className="h-[2px] w-full -translate-y-1/2 bg-[linear-gradient(90deg,#7ec2df_0%,#c8e6f5_70%,#7ec2df_100%)] shadow-[0_0_14px_1px_rgba(126,194,223,0.7)]" style={draw} />
           <div className={`mt-3 ${EDGE}`}>
             <div className={LANE}>
-              <div className="relative h-5 text-[0.9rem] text-white md:col-start-2 md:text-[clamp(1rem,1.15vw,1.4rem)]">
+              <div className="relative h-5 text-[0.9rem] text-white max-[389px]:text-[0.8rem] md:col-start-2 md:text-[clamp(1rem,1.15vw,1.4rem)]">
                 {dayOfPouches.hours.map((h) => (
-                  <span key={h.at} className={`absolute whitespace-nowrap ${h.at === START ? 'left-6 md:left-0' : '-translate-x-1/2'}`} style={h.at === START ? undefined : { left: at(h.at) }}>
+                  <span key={h.at} className={`absolute whitespace-nowrap ${h.at === START ? 'left-6 max-[389px]:left-3 md:left-0' : '-translate-x-1/2'}`} style={h.at === START ? undefined : { left: at(h.at) }}>
                     {h.label}
                   </span>
                 ))}

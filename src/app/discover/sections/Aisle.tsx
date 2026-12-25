@@ -17,7 +17,7 @@ export default function Aisle() {
         <div role="row" className={`relative ${cols} items-end pb-4 pt-5 md:pb-[1.3vw] md:pt-[1.8vw]`}>
           <span role="columnheader" className="hidden md:block"><span className="sr-only">Compared on</span></span>
           {aisle.cols.map((c, i) => (
-            <span key={c} role="columnheader" className={`px-1 text-center font-serif text-[1.15rem] leading-tight md:px-5 md:text-left md:text-[clamp(1.5rem,2.1vw,2.7rem)] ${i === last ? 'text-white' : 'text-navy'}`}>{c}</span>
+            <span key={c} role="columnheader" className={`px-1 text-center font-serif text-[1.15rem] leading-tight max-[389px]:px-0.5 max-[389px]:text-[1rem] md:px-5 md:text-left md:text-[clamp(1.5rem,2.1vw,2.7rem)] ${i === last ? 'text-white' : 'text-navy'}`}>{c}</span>
           ))}
         </div>
         {aisle.rows.map((r) => (
@@ -27,7 +27,7 @@ export default function Aisle() {
             <span role="rowheader" className="col-span-3 text-[0.95rem] font-semibold text-navy md:col-span-1 md:text-[clamp(1.05rem,1.3vw,1.6rem)]">{r.label}</span>
             <span aria-hidden="true" className="md:hidden" />
             {r.vals.map((v, i) => (
-              <span key={i} role="cell" className={`px-1 text-center text-[0.95rem] leading-snug md:px-5 md:text-left md:text-[clamp(1.05rem,1.3vw,1.6rem)] ${i === last ? 'font-semibold text-white' : 'text-navy-mid'}`}>
+              <span key={i} role="cell" className={`px-1 text-center text-[0.95rem] leading-snug max-[389px]:px-0.5 max-[389px]:text-[0.875rem] max-[339px]:text-[0.8rem] md:px-5 md:text-left md:text-[clamp(1.05rem,1.3vw,1.6rem)] ${i === last ? 'font-semibold text-white' : 'text-navy-mid'}`}>
                 <Dag>{v}</Dag>
               </span>
             ))}

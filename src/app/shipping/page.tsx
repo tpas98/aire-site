@@ -48,7 +48,7 @@ export default function ShippingPage() {
 
           <section>
             <h2>Lost Packages</h2>
-            <p>If your tracking shows delivered but you haven&apos;t received your package, please check with neighbors and your building&apos;s mail area first. If you still can&apos;t locate it, contact us within 7 days and we&apos;ll work with the carrier to resolve the issue or send a replacement.</p>
+            <p>If your tracking shows delivered but you haven&apos;t received your package, please check with neighbors and your building&apos;s mail area first. If you still can&apos;t locate it, contact us within 14 days of the delivery date shown and we&apos;ll work with the carrier to resolve the issue or send a replacement.</p>
           </section>
 
           <section>

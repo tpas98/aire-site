@@ -41,7 +41,7 @@ export default function ProductFilm() {
     <video
       ref={ref}
       src={reduce ? undefined : src}
-      poster="/images/discover/film-4x5-poster.webp"
+      poster="/images/discover/film-poster-2.webp"
       muted
       loop
       playsInline

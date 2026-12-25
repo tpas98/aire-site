@@ -1,6 +1,6 @@
 import Dag from './Dag'
 
-export type FaqItem = { q: string; a: string; src?: number }
+export type FaqItem = { q: string; a: string; src?: number; more?: { label: string; href: string } }
 
 /** Heading on the left, questions on the right; stacked on phones. The first answer starts open. */
 export default function Faq({ title, items }: { title: string; items: FaqItem[] }) {
@@ -25,6 +25,7 @@ export default function Faq({ title, items }: { title: string; items: FaqItem[] 
             <p className="body-lg max-w-[40em] pb-6 text-pretty text-navy-mid">
               <Dag>{f.a}</Dag>
               {f.src && <a href="#sources" aria-label={`Source ${f.src}`} className="ml-1 align-super text-[0.875rem] underline-offset-2 hover:underline">[{f.src}]</a>}
+              {f.more && <> <a href={f.more.href} className="link">{f.more.label}</a></>}
             </p>
           </details>
         ))}

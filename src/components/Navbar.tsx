@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 
 import { useBuyUrl, useSaleActive } from '@/lib/useSale'
@@ -75,13 +74,10 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
   }, [])
 
   return (
-    <motion.nav
-      initial={{ transform: 'translateY(-80px)', opacity: 0 }}
-      animate={{ transform: 'translateY(0px)', opacity: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed ${sale ? 'top-9' : 'top-0'} left-0 right-0 z-50 edge max-md:!px-4 flex items-center justify-between h-[64px] md:h-[72px] border-b transition-[background-color,border-color] duration-300 ${clear ? 'bg-transparent border-white/10' : 'bg-white border-sky-deep/20'}`}
+    <nav
+      className={`nav-in fixed ${sale ? 'top-9' : 'top-0'} left-0 right-0 z-50 edge max-md:!px-4 flex items-center justify-between h-[64px] md:h-[72px] border-b transition-[background-color,border-color] duration-300 ${clear ? 'bg-transparent border-white/10' : 'bg-white border-sky-deep/20'}`}
     >
-      <a href="/">
+      <a href="/" className="flex h-11 items-center">
         <Image src="/images/logo-240.webp" alt="Aire" width={120} height={40} className="h-7 md:h-8 w-auto transition-[filter] duration-300" style={clear ? { filter: 'brightness(0) invert(1)' } : { mixBlendMode: 'multiply' }} />
       </a>
       <ul className="hidden md:flex items-center gap-10 list-none">
@@ -150,6 +146,6 @@ export default function Navbar({ overHero = false }: { overHero?: boolean }) {
           </ul>
         </div>
       </dialog>
-    </motion.nav>
+    </nav>
   )
 }

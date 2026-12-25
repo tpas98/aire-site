@@ -169,7 +169,7 @@ export const aisle = {
   cols: ['Nicotine', 'Energy', 'Focus', 'Aire'],
   rows: [
     { label: 'Nicotine', vals: ['Yes', 'No', 'No', 'No'] },
-    { label: 'Caffeine', vals: ['Rarely', 'Many 100\u2060\u2013\u2060200\u00a0mg', 'Some', 'None'] },
+    { label: 'Caffeine', vals: ['Rarely', 'Many 100\u2060\u2013\u2060200 mg', 'Some', 'None'] },
     { label: 'Main active', vals: ['Nicotine', 'Caffeine', 'Stimulant blend', '4 calm actives'] },
     { label: 'Addiction warning', vals: ['Required', '–', '–', '–'] },
     { label: 'Built for', vals: ['A buzz', 'Energy', 'A lift', 'Calm focus†'] },
@@ -211,7 +211,7 @@ export const reviews = {
   footnote: 'Individual experiences vary.',
 }
 
-export const faqs = [
+export const faqs: { q: string; a: string; more?: { label: string; href: string } }[] = [
   { q: 'Is Aire a nicotine pouch?', a: 'No. Aire comes in the pouch format you know, but it contains no nicotine and no tobacco. It’s a dietary supplement pouch made with L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.' },
   { q: 'How is it different from energy or focus pouches?', a: 'Energy pouches are built on caffeine, and many have 100 to 200 mg a pouch. Many focus pouches use caffeine or a caffeine metabolite such as paraxanthine. Aire has no caffeine and no stimulants. It’s built for calm, clear focus rather than a lift.†' },
   { q: 'Is Aire a nootropic?', a: 'Aire is a dietary supplement. Its ingredients are common in focus and stress-support formulas, but we don’t promise cognitive enhancement. We built it to help you feel calm and clear.†' },
@@ -219,7 +219,7 @@ export const faqs = [
   { q: 'Can I use it if I also use nicotine pouches?', a: 'Aire contains no nicotine, so it adds none. Plenty of people keep a can around for the moments they’d like a pouch without nicotine. Aire is not a smoking-cessation or nicotine replacement product.' },
   { q: 'How many can I use a day?', a: 'We suggest 4 to 6 pouches spread through the day, each for up to 60 minutes. If you are pregnant, nursing, taking medication or have a medical condition, check with your doctor first.' },
   { q: 'What’s in a can?', a: '15 Calm Mint pouches. Each pouch contains the AireComplex Blend (185 mg) of L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.' },
-  { q: 'Shipping and returns?', a: 'We ship within the US, free on orders over $50. Full details are on our shipping page.' },
+  { q: 'Shipping and returns?', a: 'We ship within the US, free on orders over $50 and $8 under that. Unopened cans can come back within 30 days.', more: { label: 'Shipping and returns', href: '/shipping' } },
 ]
 
 export const offer = {

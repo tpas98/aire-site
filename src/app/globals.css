@@ -125,8 +125,21 @@
 }
 
 /* Respect users who prefer reduced motion: stop infinite marquees */
+/* The top bar slides in from CSS, so it never waits for JavaScript. */
+@keyframes nav-in { from { transform: translateY(-80px); opacity: 0; } }
+.nav-in { animation: nav-in 0.6s ease-out; }
+
+/* 10% popup: a sheet from the bottom on phones, a centred card from tablet up. */
+@keyframes popup-in { from { transform: translateY(40px); opacity: 0; } }
+@keyframes popup-fade { from { opacity: 0; } }
+.popup { animation: popup-in 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.popup::backdrop { background: rgba(10, 20, 36, 0.6); animation: popup-fade 0.4s ease-out; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .nav-in,
+  .popup,
+  .popup::backdrop,
   .carousel-track,
   .lifestyle-track,
   .animate-ticker {

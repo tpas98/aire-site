@@ -122,10 +122,10 @@ export function Footer() {
         </div>
         {Object.entries(footerLinks(buyUrl)).map(([heading, links]) => (
           <div key={heading}>
-            <h3 className="text-[1rem] font-semibold text-white mb-3">{heading}</h3>
-            <ul className="space-y-2.5">
+            <h3 className="text-[1rem] font-semibold text-white mb-1.5">{heading}</h3>
+            <ul>
               {links.map(({ label, href }) => (
-                <li key={label}><a href={href} className="inline-block py-0.5 text-[1rem] text-white/80 hover:text-sky-deep transition-colors duration-200">{label}</a></li>
+                <li key={label}><a href={href} className="inline-block py-2 text-[1rem] md:py-1.5 text-white/80 hover:text-sky-deep transition-colors duration-200">{label}</a></li>
               ))}
             </ul>
           </div>
