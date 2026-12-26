@@ -24,6 +24,9 @@ const footerLinks = (buyUrl: string) => ({
     { label: 'Compare pouches', href: '/caffeine-free-pouches' },
     { label: 'Nicotine-free guide', href: '/nicotine-free-pouches' },
     { label: 'Pouches for work', href: '/calm-pouches-for-work' },
+    { label: 'Focus pouches', href: '/focus-pouches-without-caffeine' },
+    { label: 'L-Theanine pouches', href: '/l-theanine-pouches' },
+    { label: 'Evening pouches', href: '/evening-pouches' },
     { label: 'About', href: '/about' },
   ],
   Support: [
