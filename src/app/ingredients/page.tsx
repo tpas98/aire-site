@@ -36,14 +36,14 @@ const actives = [
   },
 ]
 
+// In the order printed on the can.
 const other = [
   "Microcrystalline cellulose",
-  "mint extract",
-  "menthol",
-  "leaf alcohol",
-  "sweetener",
-  "maltitol",
-  "cooling agent",
+  "propylene glycol",
+  "artificial flavor (mint)",
+  "silica",
+  "sucralose",
+  "potassium sorbate",
 ]
 
 const schema = {

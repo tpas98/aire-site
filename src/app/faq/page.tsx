@@ -8,7 +8,7 @@ const groups: { title: string; items: Question[] }[] = [
     title: 'The pouch',
     items: [
       { q: 'What is Aire?', a: 'Aire is a mint pouch made for calm, clear focus.† You tuck it under your lip like any other pouch, but there is no nicotine, no caffeine and no tobacco in it. Its four active ingredients are L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.' },
-      { q: 'What’s in a pouch?', a: 'Each pouch has 185 mg of AireComplex Blend: L-Theanine, Rhodiola Rosea Extract, L-Tyrosine and Saffron. The other ingredients are microcrystalline cellulose, mint extract, menthol, leaf alcohol, sweetener, maltitol and a cooling agent.', more: { label: 'See the full label', href: '/ingredients' } },
+      { q: 'What’s in a pouch?', a: 'Each pouch has 185 mg of AireComplex Blend: L-Theanine, Rhodiola Rosea Extract, L-Tyrosine and Saffron. The other ingredients are microcrystalline cellulose, propylene glycol, artificial flavor (mint), silica, sucralose and potassium sorbate.', more: { label: 'See the full label', href: '/ingredients' } },
       { q: 'What does each ingredient do?', a: 'L-Theanine supports calm alertness.† Rhodiola Rosea supports resilience to stress.† L-Tyrosine supports focus under pressure.† Saffron supports a balanced mood.†', more: { label: 'Read the research', href: '/science' } },
       { q: 'How many pouches do I get?', a: 'Each can holds 15 pouches. A 4-pack gives you 60 pouches. The regular price is $45.99; current offers are shown at checkout.', live: <FourPackAnswer /> },
       { q: 'What does it taste like?', a: 'Calm Mint is a smooth, cool mint that stays in the background, so it’s easy to use through the day.' },
