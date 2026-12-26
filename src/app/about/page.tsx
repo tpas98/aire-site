@@ -70,7 +70,7 @@ export default function AboutPage() {
                 We don’t market Aire as a way to quit nicotine. It’s a dietary supplement, and we say so everywhere.
               </li>
               <li>
-                We don’t hide what’s in it. Every active, the blend total and the other ingredients
+                We don’t hide what’s in it. Every active, how much of it we use and the other ingredients
                 are on the <Link href="/ingredients">ingredients page</Link>.
               </li>
               <li>

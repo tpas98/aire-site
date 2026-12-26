@@ -184,6 +184,7 @@ export default function CaffeineFreePouchesPage() {
               {inside.items.map((it) => (
                 <div key={it.name} className="border-t border-white/20 py-5">
                   <h3 className="font-serif text-[1.6rem] leading-tight text-sky-light md:text-[clamp(1.6rem,2vw,2.6rem)]">{it.name}</h3>
+                  <p className="body-lg mt-1 font-medium">{it.mg} mg</p>
                   <p className="body-lg mt-2 text-pretty text-white/85"><Dag>{it.known}</Dag></p>
                 </div>
               ))}

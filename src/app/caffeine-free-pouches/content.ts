@@ -4,7 +4,7 @@
  * Written to answer buyer questions directly so search and AI assistants can cite it.
  * Same compliance rules as src/app/discover/content.ts: pouch categories only (no
  * competitor brand names), no quit / craving / withdrawal language, benefit lines carry
- * the dagger, no per-active milligrams, no "first" or "only".
+ * the dagger, per-active milligrams only as "formulated with", no "first" or "only".
  */
 
 export const UPDATED = '2026-12-23'
@@ -64,7 +64,7 @@ export const checks = {
 
 export const aire = {
   title: 'Made for calm, not a lift.',
-  body: 'Each Aire pouch has a 185 mg blend of four ingredients. We don’t list an amount for each one, because the can gives only the total. There’s no nicotine, no caffeine, no sugar and no melatonin.',
+  body: 'Each Aire pouch is formulated with a 185 mg blend of four ingredients, in the amounts below. There’s no nicotine, no caffeine, no sugar and no melatonin.',
   facts: [
     ['Flavor', 'Calm Mint'],
     ['In a can', '15 pouches'],

@@ -45,7 +45,7 @@ export const guide: Guide = {
   ],
   aire: {
     title: 'Where Aire fits.',
-    body: 'Aire is a calm pouch with no nicotine, no caffeine and no other stimulants. Each one has a 185 mg blend of L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron. The can gives the blend total, not an amount for each.',
+    body: 'Aire is a calm pouch with no nicotine, no caffeine and no other stimulants. Each one is formulated with 75 mg L-Theanine, 70 mg L-Tyrosine, 35 mg Rhodiola Rosea and 5 mg Saffron.',
     facts: [
       ['Made for', 'Calm, clear focus†'],
       ['Flavor', 'Calm Mint'],

@@ -9,15 +9,17 @@ dietary supplement, not a nicotine replacement therapy or cessation product.
 Statements about its ingredients are structure/function claims and have not been
 evaluated by the FDA.
 
-Four active ingredients per pouch: L-Theanine, Rhodiola Rosea, Saffron,
-and L-Tyrosine. Note that only Rhodiola Rosea is an adaptogen;
-L-Theanine and L-Tyrosine are amino acids and saffron is a botanical extract.
+Each pouch is formulated with 75 mg L-Theanine, 70 mg L-Tyrosine, 35 mg Rhodiola Rosea and 5 mg Saffron
+(185 mg in all; these are formula amounts, and the can states the blend total).
+Other ingredients: microcrystalline cellulose, propylene glycol, artificial flavor (mint), silica, sucralose and potassium sorbate.
+Note that only Rhodiola Rosea is an adaptogen;
+L-Theanine and L-Tyrosine are amino acids and saffron is a botanical.
 
 Format: 15 pouches per can, 4 cans per pack (60 pouches). Flavor: Calm Mint.
 Price: $45.99 USD per 4-pack. Free shipping on US orders over $50. US shipping only.
 
 ## Core
-- [Ingredients](https://airepouches.com/ingredients): the four actives in the 185 mg AireComplex Blend per pouch
+- [Ingredients](https://airepouches.com/ingredients): how much of each active a pouch is formulated with, and the other ingredients
 - [The science](https://airepouches.com/science): published human research per ingredient, with stated limitations
 - [Caffeine-free pouches compared](https://airepouches.com/caffeine-free-pouches): calm, focus, sleep, flavor-only, nicotine and energy pouches by main active, caffeine and nicotine
 - [Nicotine-free pouches explained](https://airepouches.com/nicotine-free-pouches): the five kinds, which are stimulants, and how to compare labels

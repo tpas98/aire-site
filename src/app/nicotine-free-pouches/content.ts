@@ -36,14 +36,14 @@ export const guide: Guide = {
       items: [
         { title: 'Read the main active', body: 'If you can’t find one, it’s probably flavor only.' },
         { title: 'Look for hidden stimulants', body: 'Paraxanthine, guarana, green coffee and yerba mate can all be stimulating, even when the front of the can says caffeine-free.', src: 1 },
-        { title: 'See how amounts are listed', body: 'Some labels give an amount for every ingredient. Others, ours included, give one total for the blend.' },
+        { title: 'See how amounts are listed', body: 'Some labels give an amount for every ingredient. Others give one total for the blend. Our can does that too, so we list each amount on our ingredients page.' },
         { title: 'Work out the price per pouch', body: 'Cans hold different counts, so divide the price, with shipping, by the number of pouches.' },
       ],
     },
   ],
   aire: {
     title: 'Where Aire fits.',
-    body: 'Aire is a calm pouch with no nicotine, no caffeine and no other stimulants. Each one has a 185 mg blend of L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.',
+    body: 'Aire is a calm pouch with no nicotine, no caffeine and no other stimulants. Each one is formulated with 75 mg L-Theanine, 70 mg L-Tyrosine, 35 mg Rhodiola Rosea and 5 mg Saffron.',
     facts: [
       ['Made for', 'Calm, clear focus†'],
       ['Flavor', 'Calm Mint'],

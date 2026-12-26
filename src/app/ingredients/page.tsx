@@ -3,47 +3,51 @@ import Link from "next/link"
 import SupplementFacts from '@/components/SupplementFacts'
 import Dag from '../discover/sections/Dag'
 
-// No per-active milligrams: the can label declares only the 185 mg AireComplex
-// Blend. Publish an individual amount only once it is on the label.
+// Amounts are the manufacturer's formula, largest first, and add up to the 185 mg
+// blend on the can. No lab has measured them: say "formulated with", never "tested".
 const actives = [
   {
     name: "L-Theanine",
+    mg: 75,
     kind: "Amino acid",
     source: "Naturally found in green tea (Camellia sinensis)",
     detail:
       "Promotes a relaxed but alert mental state. In human studies it has been associated with increased alpha-wave activity, an EEG pattern linked to calm focus rather than drowsiness.",
   },
   {
-    name: "Rhodiola Rosea",
-    kind: "Adaptogenic herb",
-    source: "Root extract of Rhodiola Rosea",
-    detail:
-      "The one true adaptogen in the formula. Supports resilience to mental fatigue and stress, helping sustain clarity across a long day.",
-  },
-  {
     name: "L-Tyrosine",
+    mg: 70,
     kind: "Amino acid",
     source: "Produced by the body from phenylalanine",
     detail:
       "A precursor to dopamine and norepinephrine. Supports focus and motivation specifically under demanding or stressful conditions.",
   },
   {
+    name: "Rhodiola Rosea",
+    mg: 35,
+    kind: "Adaptogenic herb",
+    source: "The root of the Rhodiola Rosea plant",
+    detail:
+      "The one true adaptogen in the formula. Supports resilience to mental fatigue and stress, helping sustain clarity across a long day.",
+  },
+  {
     name: "Saffron",
-    kind: "Botanical extract",
-    source: "Standardized extract of Crocus sativus",
+    mg: 5,
+    kind: "Botanical",
+    source: "The stigma of the Crocus sativus flower",
     detail:
       "Supports mood and emotional balance. Standardized saffron extracts have been studied in multiple randomized placebo-controlled trials.",
   },
 ]
 
+// Word for word from the can. Keep it, the FAQ and SupplementFacts the same.
 const other = [
   "Microcrystalline cellulose",
-  "mint extract",
-  "menthol",
-  "leaf alcohol",
-  "sweetener",
-  "maltitol",
-  "cooling agent",
+  "propylene glycol",
+  "artificial flavor (mint)",
+  "silica",
+  "sucralose",
+  "potassium sorbate",
 ]
 
 const schema = {
@@ -51,14 +55,14 @@ const schema = {
   '@type': 'WebPage',
   name: 'Aire Ingredients',
   url: 'https://airepouches.com/ingredients',
-  description: 'The four actives in the 185 mg AireComplex Blend in every Aire nicotine-free, caffeine-free wellness pouch.',
+  description: 'Each Aire pouch is formulated with 75 mg L-Theanine, 70 mg L-Tyrosine, 35 mg Rhodiola Rosea and 5 mg Saffron, 185 mg in all, with no nicotine and no caffeine.',
   isPartOf: { '@type': 'WebSite', name: 'Aire', url: 'https://airepouches.com' },
 }
 
 export const metadata = {
   title: "Aire Ingredients | What's In a Nicotine-Free Wellness Pouch",
   description:
-    "Full ingredient list for Aire wellness pouches: L-Theanine, Rhodiola Rosea, Saffron and L-Tyrosine in a 185 mg blend per pouch. No nicotine, no caffeine.",
+    "Each Aire pouch is formulated with 75 mg L-Theanine, 70 mg L-Tyrosine, 35 mg Rhodiola Rosea and 5 mg Saffron. See the full ingredient list. No nicotine, no caffeine.",
   alternates: { canonical: 'https://airepouches.com/ingredients' },
   openGraph: {
     title: "Aire Ingredients",
@@ -83,11 +87,12 @@ export default function IngredientsPage() {
           </section>
 
           <section>
-            <h2>The four actives</h2>
+            <h2>How much of each</h2>
+            <p>This is what each pouch is formulated with. It adds up to the 185 mg on the can.</p>
             <div className="mt-5 space-y-7">
               {actives.map((a) => (
                 <div key={a.name}>
-                  <h3 className="!font-normal font-serif text-[1.45rem] leading-tight">{a.name}</h3>
+                  <h3 className="flex items-baseline justify-between gap-4 !font-normal font-serif text-[1.45rem] leading-tight"><span>{a.name}</span><span className="whitespace-nowrap">{a.mg} mg</span></h3>
                   <p className="mt-1 text-[1rem] leading-[1.55] text-sky-light">{a.kind}. {a.source}.</p>
                   <p className="mt-2"><Dag>{`${a.detail}†`}</Dag></p>
                 </div>
@@ -108,7 +113,7 @@ export default function IngredientsPage() {
           <section>
             <h2>Is it an adaptogen?</h2>
             <p>
-              Only Rhodiola Rosea is. <Dag>L-Theanine and L-Tyrosine are amino acids, and saffron is a botanical extract.</Dag> The
+              Only Rhodiola Rosea is. <Dag>L-Theanine and L-Tyrosine are amino acids, and saffron is a botanical.</Dag> The
               word “adaptogen” gets used loosely, and we would rather be precise than impressive.
             </p>
           </section>

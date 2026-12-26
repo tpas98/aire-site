@@ -31,9 +31,9 @@ export default function Inside() {
             <div key={it.name} className="border-t border-white/15 py-5 last:border-b lg:py-[clamp(0.9rem,1.35vw,1.6rem)]">
               <dt className="flex items-baseline justify-between gap-4">
                 <span className="whitespace-nowrap font-serif text-[1.6rem] leading-tight tracking-[-0.01em] max-[389px]:text-[1.35rem] lg:text-[clamp(1.6rem,2.15vw,2.8rem)]">{it.name}</span>
-                <span className="text-balance text-right text-[1rem] leading-snug text-sky-light max-[420px]:text-[0.9rem] lg:text-[clamp(1rem,1.2vw,1.5rem)]">{it.from}</span>
+                <span className="whitespace-nowrap font-serif text-[1.6rem] leading-tight text-sky-light max-[389px]:text-[1.35rem] lg:text-[clamp(1.6rem,2.15vw,2.8rem)]">{it.mg} mg</span>
               </dt>
-              <dd className="body-lg mt-1.5 text-pretty text-white/90"><Dag>{it.known}</Dag></dd>
+              <dd className="body-lg mt-1.5 text-pretty text-white/90"><span className="text-sky-light">{it.from}.</span> <Dag>{it.known}</Dag></dd>
             </div>
           ))}
         </dl>

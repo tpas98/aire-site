@@ -12,7 +12,7 @@
  * - No competitor brand names. Categories only: nicotine / energy / focus / sleep pouches.
  * - No disease, cure or drug claims; no "quit", "cure", "withdrawal", "craving".
  * - Benefit lines are structure/function claims and carry the dagger.
- * - No per-active milligrams: the label declares only the 185 mg AireComplex Blend.
+ * - Per-active milligrams are formula amounts (the can declares the 185 mg blend): say "formulated with", never "tested".
  * - No "first", "only" or "missing middle": other nicotine-free calm pouches may exist.
  * - No "lip pouch" (Aire's call, 2026-10-06): say "pouch" and "pop one in".
  * - Category facts (caffeine strengths, half-lives) are sourced in `sources`.
@@ -108,12 +108,12 @@ export const inside = {
   titleLine1: 'Four ingredients.',
   titleLine2: 'Zero stimulants.',
   alt: 'An open can of Aire Calm Mint on dark, still water, filled with white pouches, its lid resting behind it',
-  note: 'All four are in every pouch: 185 mg of AireComplex Blend.',
+  note: 'What each pouch is formulated with: 185 mg of AireComplex Blend in all.',
   items: [
-    { name: 'L-Theanine', from: 'From green tea', known: 'Supports a relaxed but alert state, without drowsiness.†' },
-    { name: 'Rhodiola Rosea', from: 'Arctic adaptogen root', known: 'Supports resilience to everyday stress and mental fatigue.†' },
-    { name: 'L-Tyrosine', from: 'Amino acid', known: 'Supports focus and mental performance under pressure.†' },
-    { name: 'Saffron', from: 'Crocus flower extract', known: 'Supports a positive mood and emotional balance.†' },
+    { name: 'L-Theanine', mg: 75, from: 'From green tea', known: 'Supports a relaxed but alert state, without drowsiness.†' },
+    { name: 'L-Tyrosine', mg: 70, from: 'Amino acid', known: 'Supports focus and mental performance under pressure.†' },
+    { name: 'Rhodiola Rosea', mg: 35, from: 'Arctic adaptogen root', known: 'Supports resilience to everyday stress and mental fatigue.†' },
+    { name: 'Saffron', mg: 5, from: 'From the crocus flower', known: 'Supports a positive mood and emotional balance.†' },
   ],
 }
 
@@ -164,7 +164,7 @@ export const faqs: Question[] = [
   { q: 'Will it make me drowsy?', a: 'Aire is designed for calm focus, not sedation, and contains no melatonin. L-Theanine is known for supporting a relaxed but alert state.†' },
   { q: 'Can I use it if I also use nicotine pouches?', a: 'Aire contains no nicotine, so it adds none. Plenty of people keep a can around for the moments they’d like a pouch without nicotine. Aire is not a smoking-cessation or nicotine replacement product.' },
   { q: 'How many can I use a day?', a: 'We suggest 4 to 6 pouches spread through the day, each for up to 60 minutes. If you are pregnant, nursing, taking medication or have a medical condition, check with your doctor first.' },
-  { q: 'What’s in a can?', a: '15 Calm Mint pouches. Each pouch contains the AireComplex Blend (185 mg) of L-Theanine, Rhodiola Rosea, L-Tyrosine and Saffron.' },
+  { q: 'What’s in a can?', a: '15 Calm Mint pouches. Each pouch is formulated with 185 mg of AireComplex Blend: 75 mg L-Theanine, 70 mg L-Tyrosine, 35 mg Rhodiola Rosea and 5 mg Saffron.' },
   { q: 'Shipping and returns?', a: 'We ship within the US, free on orders over $50 and $8 under that. Unopened cans can come back within 30 days.', more: { label: 'Shipping and returns', href: '/shipping' } },
 ]
 

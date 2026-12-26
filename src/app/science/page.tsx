@@ -128,7 +128,7 @@ export default function SciencePage() {
           <section>
             <h2>See what’s in a pouch</h2>
             <p>
-              All four actives and the 185 mg blend total are on the{' '}
+              The amount of each active is on the{' '}
               <Link href="/ingredients">ingredients page</Link>.
             </p>
           </section>
