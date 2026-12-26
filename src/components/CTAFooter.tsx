@@ -22,6 +22,8 @@ const footerLinks = (buyUrl: string) => ({
     { label: 'Ingredients', href: '/ingredients' },
     { label: 'Science', href: '/science' },
     { label: 'Compare pouches', href: '/caffeine-free-pouches' },
+    { label: 'Nicotine-free guide', href: '/nicotine-free-pouches' },
+    { label: 'Pouches for work', href: '/calm-pouches-for-work' },
     { label: 'About', href: '/about' },
   ],
   Support: [
