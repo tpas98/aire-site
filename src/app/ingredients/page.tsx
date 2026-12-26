@@ -32,7 +32,7 @@ const actives = [
     kind: "Botanical extract",
     source: "Standardized extract of Crocus sativus",
     detail:
-      "Supports mood and emotional balance. Standardized saffron extracts have been studied in multiple randomized placebo-controlled trials.",
+      "Supports mood and emotional balance.",
   },
 ]
 
@@ -125,7 +125,7 @@ export default function IngredientsPage() {
           <section>
             <h2>The research</h2>
             <p>
-              We list the published human studies behind each ingredient, and what they don’t show, on{' '}
+              We list the published human studies behind L-Theanine, Rhodiola Rosea and L-Tyrosine, and what they don’t show, on{' '}
               <Link href="/science">the science page</Link>.
             </p>
           </section>

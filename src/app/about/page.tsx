@@ -76,7 +76,7 @@ export default function AboutPage() {
               <li>
                 We don’t overstate the research. Our{' '}
                 <Link href="/science">science page</Link> lists the
-                studies behind each ingredient <em>and</em> what they don’t establish.
+                studies behind our ingredients <em>and</em> what they don’t establish.
               </li>
             </ul>
           </section>

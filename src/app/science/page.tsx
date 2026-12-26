@@ -24,13 +24,6 @@ const evidence = [
     cite: "Jongkees BJ, Hommel B, Kühn S, Colzato LS. Effect of tyrosine supplementation on clinical and healthy populations under stress or cognitive demands — A review. J Psychiatr Res. 2015;70:50–57.",
     pmid: "26424423",
   },
-  {
-    name: "Saffron",
-    claim:
-      "A standardized saffron (Crocus sativus) extract has been studied in randomized, double-blind, placebo-controlled trials for its effects on mood and general wellbeing in adults, including adults experiencing low mood.",
-    cite: "Lopresti AL, et al. An Examination into the Effects of a Saffron Extract [...] on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial. J Nutr. 2025.",
-    pmid: "40414301",
-  },
 ]
 
 const schema = {
@@ -38,7 +31,7 @@ const schema = {
   '@type': 'Article',
   headline: 'The Science Behind Aire',
   url: 'https://airepouches.com/science',
-  description: 'Published human research behind each Aire ingredient, with citations and stated limitations.',
+  description: 'Published human research on L-Theanine, Rhodiola Rosea and L-Tyrosine, with citations and stated limitations.',
   publisher: { '@type': 'Organization', name: 'Aire', url: 'https://airepouches.com' },
   citation: evidence.map((e) => ({
     '@type': 'ScholarlyArticle',
@@ -48,13 +41,13 @@ const schema = {
 }
 
 export const metadata = {
-  title: "The Science Behind Aire | Research on L-Theanine, Rhodiola Rosea, Saffron & L-Tyrosine",
+  title: "The Science Behind Aire | Research on L-Theanine, Rhodiola Rosea & L-Tyrosine",
   description:
-    "The published human research behind each Aire ingredient, with PubMed citations and an honest account of what the evidence does and does not show.",
+    "The published human research on L-Theanine, Rhodiola Rosea and L-Tyrosine, with PubMed citations and an honest account of what the evidence does and does not show.",
   alternates: { canonical: 'https://airepouches.com/science' },
   openGraph: {
     title: "The Science Behind Aire",
-    description: "Human research per ingredient, with citations and stated limitations.",
+    description: "Human research on the ingredients, with citations and stated limitations.",
     images: ['/images/three-cans-full-frame-2026.png'],
   },
 }
@@ -70,7 +63,7 @@ export default function SciencePage() {
           <section>
             <p>
               Aire contains four active ingredients. Below is what the published human research actually shows
-              for each one, followed by a plain account of what it does <em>not</em> show.
+              for three of them, followed by a plain account of what it does <em>not</em> show.
             </p>
           </section>
 
@@ -90,6 +83,14 @@ export default function SciencePage() {
               </p>
             </section>
           ))}
+
+          <section>
+            <h2>Saffron</h2>
+            <p>
+              <Dag>{'Saffron comes from the Crocus sativus flower. It is in the blend to support a balanced mood.†'}</Dag>{' '}
+              We don’t cite a saffron study on this page.
+            </p>
+          </section>
 
           <section>
             <h2>What this evidence does and does not show</h2>
