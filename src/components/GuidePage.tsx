@@ -25,7 +25,7 @@ export type Guide = {
   title: string
   answer: string
   disclosure: string
-  table: { title: string; caption: string; cols: string[]; rows: Row[]; footnote: string }
+  table: { title: string; firstCol?: string; caption: string; cols: string[]; rows: Row[]; footnote: string }
   blocks: { title: string; intro?: string; items: { title: string; body: string; src?: number }[]; after?: string }[]
   aire: { title: string; body: string; facts: string[][]; notForTitle: string; notFor: string[] }
   faqs: Question[]
@@ -104,7 +104,7 @@ export default function GuidePage({ guide: g }: { guide: Guide }) {
             <caption className="sr-only">{g.table.caption}</caption>
             <thead className="sr-only md:not-sr-only md:table-header-group">
               <tr>
-                {['Kind of pouch', ...g.table.cols].map((h) => (
+                {[g.table.firstCol ?? 'Kind of pouch', ...g.table.cols].map((h) => (
                   <th key={h} scope="col" className="px-6 pb-4 text-[1.0625rem] font-semibold text-white/75">{h}</th>
                 ))}
               </tr>

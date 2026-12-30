@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 
-/** Names that must never break at their hyphen ("L-" / "Tyrosine"). */
-const WHOLE = /(L-Theanine|L-Tyrosine)/
+/** Names and numbers that must never break at a hyphen ("L-" / "Tyrosine"). */
+const WHOLE = /(L-Theanine|L-Tyrosine|1-800-QUIT-NOW)/
 
 /** Renders copy: each dagger (U+2020) as a small superscript, each ingredient name in one piece. */
 export default function Dag({ children }: { children: string }) {
