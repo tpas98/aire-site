@@ -12,7 +12,7 @@ export const guide: Guide = {
   updated: '2026-12-30',
   title: 'Zyn alternatives, compared.',
   answer: 'The best Zyn alternative depends on what you want to change. To keep the pouch without the nicotine, choose a calm or flavor-only pouch. For a lift, choose an energy pouch. To stop using nicotine, start with a doctor or a free quitline, not another pouch.',
-  disclosure: 'We make Aire, one of the calm pouches below. We have no connection to Zyn. Updated December 2026.',
+  disclosure: 'We make Aire and have no connection to Zyn. Updated December 2026.',
   table: {
     title: 'Six things to use instead.',
     firstCol: 'Option',
